@@ -49,3 +49,7 @@
 .dashboard-image-wrap{position:relative;z-index:1;width:100%;overflow:hidden;border:1px solid #394655;border-radius:15px;background:#1a2430;box-shadow:0 32px 90px rgba(0,0,0,.4);transform:perspective(1400px) rotateY(-5deg) rotateX(2deg)}
 .dashboard-image{display:block;width:100%;height:auto;object-fit:contain}
 @media(max-width:760px){.dashboard-image-wrap{transform:none;border-radius:12px}}
+\n
+/* Agenda image in the how-it-works section */
+.workflow-image-wrap{position:relative;width:100%;overflow:hidden;border-radius:14px}
+.workflow-image{display:block;width:100%;height:auto;object-fit:contain;border-radius:14px;filter:drop-shadow(0 28px 45px rgba(0,0,0,.24))}
