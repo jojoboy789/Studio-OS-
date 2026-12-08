@@ -89,7 +89,7 @@ export default function Home() {
               <div className="plan-divider"/>
               <span className="plan-label">INBEGREPEN MOGELIJKHEDEN</span>
               <ul>{plan.items.map((item)=><li key={item}><Check size={15}/><span>{item}</span></li>)}</ul>
-              <a className="plan-button" href="#contact">Meer informatie <ArrowRight size={14}/></a>
+              
             </article>)}
           </div>
           <div className="addons-heading"><div><span className="eyebrow">BREID UIT WANNEER JIJ ER KLAAR VOOR BENT</span><h3>Extra mogelijkheden <em>met add-ons.</em></h3><p>Voeg optionele uitbreidingen toe aan je abonnement. De onderstaande bedragen komen boven op de prijs van je gekozen abonnement.</p></div><span className="addons-tag"><Sparkles size={14}/> Optioneel</span></div>
