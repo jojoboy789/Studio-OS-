@@ -14,9 +14,9 @@ const features = [
 ];
 
 const templates = [
-  { name: "The Minimalist", type: "Tijdloos & verfijnd", tone: "sand", number: "01" },
-  { name: "The Studio", type: "Warm & natuurlijk", tone: "sage", number: "02" },
-  { name: "The Bold", type: "Modern & uitgesproken", tone: "rose", number: "03" },
+  { name: "House of Fades", type: "Tijdloos & verfijnd", tone: "sand", number: "01" },
+  { name: "Studio Collective", type: "Warm & natuurlijk", tone: "sage", number: "02" },
+  { name: "House of Glam", type: "Modern & uitgesproken", tone: "rose", number: "03" },
 ];
 
 const steps = [
