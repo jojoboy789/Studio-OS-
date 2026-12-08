@@ -35,29 +35,12 @@ function Button({ children, secondary = false, href = "#platform" }: { children:
 
 function DashboardMockup() {
   return (
-    <div className="dashboard-shell" aria-label="Voorbeeld van het Studio OS dashboard">
-      <div className="browser-bar"><div className="browser-dots"><i/><i/><i/></div><span>studioos.app / dashboard</span><span className="browser-live"><b/> Live overzicht</span></div>
-      <div className="dashboard">
-        <aside className="dash-sidebar">
-          <div className="dash-brand">studio<span>OS</span></div>
-          <div className="dash-workspace">MIJN SALON <span>⌄</span></div>
-          {["Overzicht", "Agenda", "Klanten", "Kassa", "Diensten", "Producten", "Rapporten"].map((item, i) => <div className={`dash-nav ${i === 0 ? "active" : ""}`} key={item}><span className="dash-nav-icon">{["◫","▦","◎","▤","✳","▧","⌁"][i]}</span>{item}</div>)}
-          <div className="dash-profile"><div className="avatar">S</div><div><strong>Salon Studio</strong><small>Beheerder</small></div><span>•••</span></div>
-        </aside>
-        <div className="dash-main">
-          <div className="dash-topline"><span>Maandag 8 december 2026</span><span className="dash-user">Goedemorgen, Sarah <span className="avatar tiny">S</span></span></div>
-          <div className="dash-heading"><div><h3>Goedemorgen 👋</h3><p>Dit is wat er vandaag in je salon gebeurt.</p></div><span className="today-pill">Vandaag <ChevronDown size={13}/></span></div>
-          <div className="stat-grid">
-            <div className="stat-card"><span>Afspraken vandaag</span><strong>18</strong><small className="positive">+3 ten opzichte van gisteren</small><div className="stat-icon lime"><CalendarDays size={17}/></div></div>
-            <div className="stat-card"><span>Omzet deze maand</span><strong>€ 4.820</strong><small>Tot nu toe</small><div className="stat-icon mint"><WalletCards size={17}/></div></div>
-            <div className="stat-card"><span>Nieuwe klanten</span><strong>24</strong><small>Deze maand</small><div className="stat-icon blue"><Users size={17}/></div></div>
-          </div>
-          <div className="dash-lower">
-            <div className="agenda-card"><div className="mini-card-head"><strong>Volgende afspraken</strong><span>Bekijk agenda <ArrowRight size={12}/></span></div>{[["09:00","Knipbeurt","Emma V."],["10:30","Kleurbehandeling","Noor D."],["13:00","Styling","Lina M."]].map((r,i)=><div className="appointment" key={r[0]}><b>{r[0]}</b><span className={`appointment-dot dot-${i}`}/><div><strong>{r[1]}</strong><small>{r[2]}</small></div><span className="appointment-status">Bevestigd</span></div>)}</div>
-            <div className="activity-card"><div className="mini-card-head"><strong>Jouw salon in cijfers</strong><span>Deze week</span></div><div className="chart-label"><strong>€ 1.284</strong><small>Totale omzet</small></div><div className="chart-bars">{[36,52,43,70,56,86,64].map((h,i)=><i key={i} style={{height:`${h}%`}} className={i===5?"bar-highlight":""}/>)}</div><div className="chart-days"><span>Ma</span><span>Di</span><span>Wo</span><span>Do</span><span>Vr</span><span>Za</span><span>Zo</span></div></div>
-          </div>
-        </div>
-      </div>
+    <div className="dashboard-image-wrap">
+      <img
+        src="/StudioOS-Salon.png"
+        alt="Studio OS salon dashboard"
+        className="dashboard-image"
+      />
     </div>
   );
 }
