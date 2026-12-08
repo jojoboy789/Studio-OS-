@@ -43,3 +43,9 @@
 .addon-bottom>span{color:#788493;font-size:10px;text-align:right}
 @media(max-width:900px){.pricing-grid{grid-template-columns:1fr 1fr}.plan-card:last-child{grid-column:1/-1}.plan-card{min-height:unset}.plan-card ul{gap:9px}}
 @media(max-width:620px){.pricing-grid{grid-template-columns:1fr}.plan-card:last-child{grid-column:auto}.plan-card{padding:21px;min-height:unset}.addons-heading{display:block;margin-top:55px}.addons-heading h3{font-size:27px}.addons-tag{margin-top:16px}.addons-grid{grid-template-columns:1fr}.addon-card{padding:15px}.pricing-note{text-align:left}}
+
+
+/* Real dashboard image in the homepage hero */
+.dashboard-image-wrap{position:relative;z-index:1;width:100%;overflow:hidden;border:1px solid #394655;border-radius:15px;background:#1a2430;box-shadow:0 32px 90px rgba(0,0,0,.4);transform:perspective(1400px) rotateY(-5deg) rotateX(2deg)}
+.dashboard-image{display:block;width:100%;height:auto;object-fit:contain}
+@media(max-width:760px){.dashboard-image-wrap{transform:none;border-radius:12px}}
