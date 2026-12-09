@@ -1,0 +1,239 @@
+@import "../house-of-fades/globals.css";
+
+/* Layout-first House of Glam design. Brand values remain controlled by StudioOS. */
+.house-of-glam {
+  background: var(--white);
+  color: var(--text);
+  --glam-line: color-mix(in srgb, var(--text) 14%, transparent);
+  --glam-soft: color-mix(in srgb, var(--yellow) 13%, var(--white));
+}
+.house-of-glam .announcement {
+  min-height: 32px; height: auto; padding: 8px 5.5%;
+  background: var(--black); color: var(--white); letter-spacing: 2px;
+}
+.house-of-glam .site-header { background: var(--white); border-bottom: 1px solid var(--glam-line); }
+.house-of-glam .brand-name { color: var(--heading); letter-spacing: .01em; }
+.house-of-glam .desktop-nav a { color: var(--text); letter-spacing: 1.5px; }
+.house-of-glam .desktop-nav a::after { background: var(--yellow); }
+.house-of-glam .button-dark { background: var(--black); color: var(--white); border-radius: 2px; }
+.house-of-glam .button-yellow { background: var(--yellow); color: var(--black); border-radius: 2px; }
+
+.house-of-glam .hero {
+  min-height: 680px; height: min(74vw, 790px); max-height: 790px;
+  display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  align-items: stretch; background: var(--white); color: var(--text);
+}
+.house-of-glam .hero-image { position: absolute; inset: 0 0 0 46%; overflow: hidden; filter: none; }
+.house-of-glam .hero-image .parallax-wrapper { position: absolute; inset: 0; }
+.house-of-glam .hero-shade {
+  left: 46%;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--black) 12%, transparent), transparent 35%),
+    linear-gradient(0deg, color-mix(in srgb, var(--black) 22%, transparent), transparent 45%);
+}
+.house-of-glam .hero-content {
+  z-index: 3; width: 100%; max-width: 720px; padding: 70px 8% 105px 12%;
+  align-self: center; color: var(--text);
+}
+.house-of-glam .hero h1 {
+  margin: 30px 0 25px; color: var(--heading); font-size: clamp(62px, 7.1vw, 108px);
+  font-weight: 500; letter-spacing: -.065em; line-height: .91;
+}
+.house-of-glam .hero h1 em { color: var(--yellow); }
+.house-of-glam .hero-content > p { max-width: 390px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+.house-of-glam .eyebrow { color: var(--muted); letter-spacing: 2.2px; }
+.house-of-glam .eyebrow-line { background: var(--yellow); }
+.house-of-glam .hero-actions { align-items: flex-start; flex-direction: column; gap: 20px; }
+.house-of-glam .text-link { color: var(--text); }
+.house-of-glam .text-link svg { color: var(--yellow); }
+.house-of-glam .hero-side-note { right: 2.5%; color: var(--white); z-index: 2; }
+.house-of-glam .hero-bottom { left: 5.5%; right: auto; bottom: 28px; width: 36%; color: var(--muted); }
+
+.house-of-glam .intro-strip {
+  min-height: 105px; padding: 22px 8%; justify-content: space-between; gap: 24px;
+  background: var(--glam-soft); color: var(--text);
+}
+.house-of-glam .intro-strip p { font-size: 11px; letter-spacing: 2px; text-align: center; }
+.house-of-glam .intro-mark { width: 48px; height: 48px; flex: 0 0 48px; border-color: var(--glam-line); }
+
+.house-of-glam .services-section { background: var(--white); }
+.house-of-glam .section { padding: 112px 9%; }
+.house-of-glam .section-heading { align-items: end; margin-bottom: 48px; }
+.house-of-glam .section-heading h2,
+.house-of-glam .about-copy h2,
+.house-of-glam .booking-banner h2 { font-weight: 500; letter-spacing: -.055em; line-height: .94; }
+.house-of-glam .section-heading h2 { color: var(--heading); }
+.house-of-glam .section-heading h2 em { color: var(--yellow); }
+.house-of-glam .section-intro { color: var(--muted); max-width: 340px; }
+.house-of-glam .services-list {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  align-items: start; gap: 18px; border: 0;
+}
+.house-of-glam .service-category-group {
+  min-width: 0; padding: 24px 24px 10px; border: 1px solid var(--glam-line);
+  background: color-mix(in srgb, var(--white) 94%, var(--yellow));
+}
+.house-of-glam .service-category-group > h3 {
+  margin: 0 0 14px; padding-bottom: 14px; border-bottom: 1px solid var(--glam-line);
+  color: var(--muted); letter-spacing: .18em;
+}
+.house-of-glam .service-row {
+  min-height: 84px; grid-template-columns: 26px minmax(0, 1fr) auto 26px;
+  gap: 10px; border-bottom: 1px solid var(--glam-line);
+}
+.house-of-glam .service-row:last-child { border-bottom: 0; }
+.house-of-glam .service-row:hover { padding-inline: 8px; background: var(--glam-soft); }
+.house-of-glam .service-info { min-width: 0; }
+.house-of-glam .service-info strong { color: var(--heading); font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
+.house-of-glam .service-info small { color: var(--muted); line-height: 1.45; }
+.house-of-glam .service-price { color: var(--text); font-size: 15px; font-weight: 600; }
+.house-of-glam .service-arrow { width: 26px; height: 26px; border-color: var(--glam-line); }
+.house-of-glam .service-row:hover .service-arrow { background: var(--yellow); border-color: var(--yellow); }
+.house-of-glam .services-foot { margin-top: 20px; color: var(--muted); }
+.house-of-glam .underlined-link { color: var(--text); border-color: var(--yellow); }
+
+.house-of-glam .about-section {
+  min-height: 660px; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  background: var(--black); color: var(--white);
+}
+.house-of-glam .about-photo { min-height: 660px; filter: none; }
+.house-of-glam .about-copy { padding: 100px clamp(42px, 8vw, 120px); }
+.house-of-glam .about-copy h2 { color: var(--white); }
+.house-of-glam .about-copy h2 em { color: var(--yellow); }
+.house-of-glam .about-copy > div > p { color: color-mix(in srgb, var(--white) 72%, transparent); }
+.house-of-glam .about-stamp { border-color: color-mix(in srgb, var(--yellow) 65%, transparent); color: var(--yellow); }
+
+.house-of-glam .gallery-section { background: var(--glam-soft); }
+.house-of-glam .gallery-grid {
+  grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; gap: 18px;
+}
+.house-of-glam .gallery-grid > *:nth-child(1) { grid-column: span 5; }
+.house-of-glam .gallery-grid > *:nth-child(2) { grid-column: span 3; margin-top: 62px; }
+.house-of-glam .gallery-grid > *:nth-child(3) { grid-column: span 4; }
+.house-of-glam .gallery-grid > *:nth-child(4) { grid-column: span 4; margin-top: -35px; }
+.house-of-glam .gallery-grid > *:nth-child(5) { grid-column: span 4; margin-top: 27px; }
+.house-of-glam .gallery-item,
+.house-of-glam .gallery-tall { height: clamp(240px, 31vw, 410px); }
+.house-of-glam .gallery-grid > *:nth-child(1) .gallery-item { height: clamp(330px, 43vw, 540px); }
+.house-of-glam .gallery-item { border-radius: 2px; }
+.house-of-glam .gallery-item::after {
+  background: linear-gradient(transparent, color-mix(in srgb, var(--black) 52%, transparent));
+}
+.house-of-glam .gallery-index { color: var(--yellow); }
+
+.house-of-glam .booking-banner { padding: 100px 9%; background: var(--yellow); color: var(--black); }
+.house-of-glam .booking-banner-inner {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(240px, .8fr);
+  column-gap: 8%; align-items: end;
+}
+.house-of-glam .booking-banner .eyebrow { grid-column: 1 / -1; color: var(--black); }
+.house-of-glam .booking-banner h2 {
+  grid-column: 1; grid-row: 2 / span 2; margin: 25px 0 0; color: var(--black);
+}
+.house-of-glam .booking-banner h2 em { color: var(--white); }
+.house-of-glam .booking-banner p {
+  grid-column: 2; grid-row: 2; align-self: end;
+  color: color-mix(in srgb, var(--black) 72%, transparent); line-height: 1.9;
+}
+.house-of-glam .booking-banner .button-dark { grid-column: 2; grid-row: 3; justify-self: start; margin-top: 14px; }
+/* Remove the decorative spinning star behind the booking button. */
+.house-of-glam .banner-star { display: none !important; }
+
+.house-of-glam .footer { background: var(--black); color: var(--white); }
+.house-of-glam .footer-brand small,
+.house-of-glam .footer-cta span { color: color-mix(in srgb, var(--white) 58%, transparent); }
+.house-of-glam .footer-cta a { color: var(--yellow); }
+.house-of-glam .footer-bottom { color: color-mix(in srgb, var(--white) 48%, transparent); }
+.house-of-glam .footer-bottom a { color: var(--white); }
+.house-of-glam .scroll-progress {
+  background: var(--yellow); box-shadow: 0 0 12px color-mix(in srgb, var(--yellow) 35%, transparent);
+}
+.house-of-glam .mobile-menu-button { background: var(--white); border-color: var(--glam-line); color: var(--text); }
+.house-of-glam .mobile-nav { background: var(--white); }
+.house-of-glam .mobile-nav a { border-color: var(--glam-line); color: var(--text); }
+.house-of-glam .mobile-nav .mobile-book { background: var(--yellow); color: var(--black); }
+
+@media (max-width: 900px) {
+  .house-of-glam .hero-content { padding-left: 8%; padding-right: 5%; }
+  .house-of-glam .section { padding: 88px 7%; }
+  .house-of-glam .about-copy { padding: 76px 8%; }
+  .house-of-glam .gallery-grid { gap: 12px; }
+}
+@media (max-width: 650px) {
+  .house-of-glam .announcement { padding-inline: 5%; }
+  .house-of-glam .hero {
+    display: flex; flex-direction: column; height: auto; min-height: 0; max-height: none; overflow: hidden;
+  }
+  .house-of-glam .hero-image {
+    position: relative; inset: auto; width: 100%; height: 42vh; min-height: 280px;
+    max-height: 390px; order: 0;
+  }
+  .house-of-glam .hero-image .parallax-wrapper { position: absolute; inset: 0; }
+  .house-of-glam .hero-shade {
+    inset: 0 0 auto; left: 0; width: 100%; height: 42vh; min-height: 280px; max-height: 390px;
+  }
+  .house-of-glam .hero-content {
+    order: 1; width: 100%; max-width: none; padding: 52px 7% 36px; background: var(--white);
+  }
+  .house-of-glam .hero h1 { font-size: clamp(58px, 14vw, 84px); }
+  .house-of-glam .hero-content > p { font-size: 13px; }
+  .house-of-glam .hero-actions { flex-direction: row; flex-wrap: wrap; gap: 18px; }
+  .house-of-glam .hero-side-note { display: none; }
+  .house-of-glam .hero-bottom {
+    position: relative; order: 2; inset: auto; width: 100%; padding: 0 7% 24px;
+    background: var(--white); color: var(--muted);
+  }
+  .house-of-glam .intro-strip { min-height: 84px; gap: 10px; padding-inline: 5%; }
+  .house-of-glam .intro-strip p { font-size: 8px; letter-spacing: 1px; }
+  .house-of-glam .intro-mark { width: 36px; height: 36px; flex-basis: 36px; }
+  .house-of-glam .section { padding: 76px 7%; }
+  .house-of-glam .section-heading { display: block; margin-bottom: 32px; }
+  .house-of-glam .section-heading h2,
+  .house-of-glam .about-copy h2 { font-size: clamp(48px, 12vw, 66px); }
+  .house-of-glam .section-intro { margin-top: 20px; }
+  .house-of-glam .services-list { grid-template-columns: 1fr; gap: 12px; }
+  .house-of-glam .service-category-group { padding: 18px 16px 8px; }
+  .house-of-glam .service-row { min-height: 78px; grid-template-columns: 22px minmax(0, 1fr) auto 24px; gap: 7px; }
+  .house-of-glam .service-info strong { font-size: 15px; }
+  .house-of-glam .service-info small { font-size: 9px; }
+  .house-of-glam .service-price { font-size: 13px; }
+  .house-of-glam .service-row:hover { padding-inline: 4px; }
+  .house-of-glam .services-foot { gap: 14px; align-items: flex-start; }
+  .house-of-glam .about-section { grid-template-columns: 1fr; }
+  .house-of-glam .about-photo { min-height: 360px; }
+  .house-of-glam .about-copy { padding: 65px 7% 100px; }
+  .house-of-glam .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .house-of-glam .gallery-grid > * { grid-column: auto !important; margin-top: 0 !important; }
+  .house-of-glam .gallery-grid > *:nth-child(1) { grid-column: span 2 !important; }
+  .house-of-glam .gallery-item,
+  .house-of-glam .gallery-tall { height: 240px; }
+  .house-of-glam .gallery-grid > *:nth-child(1) .gallery-item { height: 320px; }
+  .house-of-glam .booking-banner { padding: 72px 7%; }
+  .house-of-glam .booking-banner-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+  .house-of-glam .booking-banner h2 { margin: 8px 0 0; font-size: clamp(50px, 13vw, 76px); }
+  .house-of-glam .booking-banner p { margin: 0; max-width: 290px; }
+  .house-of-glam .booking-banner .button-dark { margin-top: 5px; }
+  .house-of-glam .footer { padding: 48px 7% 22px; }
+}
+
+
+/* House of Glam opening-hours section inherits the salon's editable brand palette. */
+.house-of-glam .salon-hours-section {
+  background: var(--glam-soft);
+  color: var(--text);
+}
+.house-of-glam .salon-hours-heading h2 { color: var(--heading); }
+.house-of-glam .salon-hours-heading h2 span,
+.house-of-glam .salon-hours-kicker { color: var(--yellow); }
+.house-of-glam .salon-hours-heading p,
+.house-of-glam .salon-hours-empty { color: var(--muted); }
+.house-of-glam .salon-hours-card {
+  background: var(--white);
+  border-color: var(--glam-line);
+}
+.house-of-glam .salon-hours-card h3 { color: var(--text); }
+.house-of-glam .salon-hours-row,
+.house-of-glam .salon-timeoff-row { border-color: var(--glam-line); }
+.house-of-glam .salon-hours-row strong,
+.house-of-glam .salon-timeoff-row strong { color: var(--text); }
+.house-of-glam .salon-hours-row strong.is-closed,
+.house-of-glam .salon-timeoff-row strong { color: var(--yellow); }
