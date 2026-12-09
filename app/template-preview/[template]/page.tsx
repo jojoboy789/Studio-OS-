@@ -27,7 +27,7 @@ export default async function TemplatePreviewPage({
   if (!(template in previews)) notFound();
 
   return (
-    <>
+    <TemplatePreviewNotice>
       <div style={{ position: "fixed", zIndex: 10000, top: 12, left: 12 }}>
         <a
           href="/#templates"
@@ -49,6 +49,6 @@ export default async function TemplatePreviewPage({
         </a>
       </div>
       {previews[template as keyof typeof previews]}
-    </>
+    </TemplatePreviewNotice>
   );
 }
