@@ -13,7 +13,7 @@ const questions = [
   },
   {
     question: "Zijn er kosten voor de eerste opstart?",
-    answer: "Ja. De persoonlijke opstart waarbij een medewerker bij jou langskomt, is betalend. De vergoeding voor deze begeleiding staat los van je gekozen maandabonnement. Vraag ons naar de actuele prijs."
+    answer: "Ja. De persoonlijke opstart waarbij een medewerker bij jou in het salon langskomt, kost eenmalig €149 excl. btw. Dit bedrag staat los van je gekozen maandabonnement en omvat de eerste installatie, configuratie en uitleg over hoe Studio OS werkt."
   },
   {
     question: "Moet ik zelf een website hebben?",
