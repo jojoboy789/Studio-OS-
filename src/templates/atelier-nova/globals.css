@@ -1,0 +1,257 @@
+@import "../house-of-fades/globals.css";
+
+/* Atelier Nova: immersive editorial art direction. All brand values remain owner-editable. */
+.atelier-nova {
+  --nova-line: color-mix(in srgb,var(--nova-text) 18%,transparent);
+  background:var(--nova-paper); color:var(--nova-text); font-family:var(--nova-body-font);
+  overflow:clip;
+}
+.atelier-nova .nova-utility {
+  min-height:30px; padding:6px 5%; display:flex; align-items:center; justify-content:space-between;
+  gap:16px; background:var(--nova-ink); color:var(--nova-paper); font-size:8px;
+  letter-spacing:1.7px; font-weight:700;
+}
+.atelier-nova .nova-utility a { display:flex; align-items:center; gap:7px; color:var(--nova-accent); }
+.atelier-nova .nova-header {
+  min-height:82px; padding:10px 5%; display:flex; align-items:center; justify-content:space-between;
+  gap:28px; background:var(--nova-paper); border-bottom:1px solid var(--nova-line);
+  position:relative; z-index:40;
+}
+.atelier-nova .nova-brand { display:flex; align-items:center; gap:12px; min-width:190px; color:var(--nova-heading); font-weight:800; letter-spacing:-.04em; font-size:16px; }
+.atelier-nova .nova-brand img { width:46px; height:46px; object-fit:contain; }
+.atelier-nova .nova-desktop-nav { display:flex; align-items:center; gap:clamp(18px,2.7vw,40px); }
+.atelier-nova .nova-desktop-nav a { font-size:9px; letter-spacing:1.4px; font-weight:700; color:var(--nova-text); }
+.atelier-nova .nova-header-cta { min-height:44px; padding:0 17px; display:flex; align-items:center; gap:11px; background:var(--nova-accent); color:var(--nova-ink); font-size:9px; letter-spacing:1px; font-weight:800; }
+.atelier-nova .nova-menu-button,.atelier-nova .nova-mobile-nav { display:none; }
+
+/* Full-bleed campaign image replaces the former split hero. */
+.atelier-nova .nova-hero-full {
+  height:min(850px,calc(100svh - 112px)); min-height:650px; position:relative; isolation:isolate;
+  overflow:hidden; background:var(--nova-ink); color:#fff;
+}
+.atelier-nova .nova-hero-full > img { z-index:-2; object-fit:cover; object-position:center 42%; }
+.atelier-nova .nova-hero-shade {
+  position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(90deg,rgba(10,12,11,.72) 0%,rgba(10,12,11,.42) 43%,rgba(10,12,11,.08) 100%),
+    linear-gradient(0deg,rgba(10,12,11,.38),transparent 36%);
+}
+.atelier-nova .nova-hero-topline {
+  position:absolute; top:34px; left:5%; right:5%; display:flex; justify-content:space-between;
+  color:rgba(255,255,255,.82); font-size:8px; font-weight:700; letter-spacing:2px;
+}
+.atelier-nova .nova-hero-overlay {
+  position:absolute; left:9%; right:8%; top:50%; transform:translateY(-43%); max-width:1100px;
+}
+.atelier-nova .nova-hero-overlay .nova-kicker { color:rgba(255,255,255,.78); }
+.atelier-nova .nova-hero-overlay .nova-kicker i { background:var(--nova-accent); }
+.atelier-nova .nova-hero-full h1 {
+  margin:27px 0 34px; max-width:1100px; color:#fff; font-family:var(--nova-heading-font);
+  font-size:clamp(78px,12vw,176px); line-height:.78; font-weight:400;
+  letter-spacing:-.075em; text-transform:none;
+}
+.atelier-nova .nova-hero-full h1 em { color:var(--nova-accent); font-weight:400; }
+.atelier-nova .nova-hero-bottom { display:flex; align-items:end; justify-content:space-between; gap:28px; max-width:900px; }
+.atelier-nova .nova-hero-bottom p { max-width:390px; margin:0; color:rgba(255,255,255,.82); font-size:13px; line-height:1.9; }
+.atelier-nova .nova-hero-button { min-height:54px; padding:0 22px; display:inline-flex; align-items:center; gap:20px; background:var(--nova-accent); color:var(--nova-ink); font-size:9px; font-weight:800; letter-spacing:1.2px; white-space:nowrap; }
+.atelier-nova .nova-hero-scroll { position:absolute; bottom:34px; left:5%; display:flex; align-items:center; gap:13px; color:#fff; font-size:8px; letter-spacing:1.7px; }
+.atelier-nova .nova-hero-scroll svg { color:var(--nova-accent); }
+.atelier-nova .nova-hero-caption { position:absolute; right:5%; bottom:36px; color:rgba(255,255,255,.78); font-size:8px; letter-spacing:1.6px; }
+
+/* Editorial intro: oversized typography, negative space and a graphic stamp. */
+.atelier-nova .nova-intro {
+  position:relative; min-height:430px; padding:90px 10%; display:grid;
+  grid-template-columns:1fr 3fr; gap:5%; align-items:start; background:var(--nova-accent); color:var(--nova-ink);
+}
+.atelier-nova .nova-intro-index { padding-top:12px; font-size:8px; letter-spacing:1.8px; font-weight:800; }
+.atelier-nova .nova-intro-main .nova-kicker { color:color-mix(in srgb,var(--nova-ink) 70%,transparent); }
+.atelier-nova .nova-intro-main .nova-kicker i { background:var(--nova-ink); }
+.atelier-nova .nova-intro-main h2 {
+  max-width:950px; margin:25px 0 50px; font-family:var(--nova-heading-font);
+  font-size:clamp(54px,8vw,112px); line-height:.9; font-weight:400; letter-spacing:-.065em;
+}
+.atelier-nova .nova-intro-foot { display:flex; justify-content:space-between; align-items:end; gap:20px; }
+.atelier-nova .nova-intro-foot span { font-size:8px; line-height:1.8; letter-spacing:1.5px; font-weight:800; }
+.atelier-nova .nova-intro-foot a { display:flex; align-items:center; gap:10px; font-size:8px; letter-spacing:1.3px; font-weight:800; }
+.atelier-nova .nova-intro-stamp {
+  position:absolute; right:7%; top:30px; width:72px; height:72px; display:grid; place-items:center;
+  border:1px solid color-mix(in srgb,var(--nova-ink) 45%,transparent); border-radius:50%;
+  font-family:var(--nova-heading-font); font-size:23px; transform:rotate(-15deg);
+}
+.atelier-nova .nova-intro-stamp span { font-size:12px; }
+
+/* Asymmetric studio story. */
+.atelier-nova .nova-about { display:grid; grid-template-columns:1.15fr .85fr; gap:0; padding:130px 8%; align-items:center; }
+.atelier-nova .nova-about-image { position:relative; width:100%; min-height:660px; overflow:hidden; background:color-mix(in srgb,var(--nova-paper) 80%,var(--nova-ink)); }
+.atelier-nova .nova-about-image img { object-fit:cover; }
+.atelier-nova .nova-photo-number { position:absolute; bottom:22px; left:24px; color:#fff; font-size:8px; letter-spacing:1.7px; font-weight:800; text-shadow:0 1px 5px rgba(0,0,0,.4); }
+.atelier-nova .nova-about-copy {
+  position:relative; z-index:1; margin-left:-65px; padding:75px 0 75px 85px;
+  background:var(--nova-paper); display:flex; flex-direction:column; align-items:flex-start;
+}
+.atelier-nova .nova-about-copy h2 {
+  margin:25px 0 26px; color:var(--nova-heading); font-family:var(--nova-heading-font);
+  font-size:clamp(54px,6.4vw,92px); line-height:.88; font-weight:400; letter-spacing:-.065em;
+}
+.atelier-nova .nova-about-copy h2 em { color:var(--nova-muted); font-weight:400; }
+.atelier-nova .nova-about-copy > p { max-width:430px; margin:0 0 13px; color:var(--nova-muted); font-size:12px; line-height:2; }
+.atelier-nova .nova-underlined-link { display:inline-flex; align-items:center; gap:15px; margin-top:26px; padding-bottom:10px; border-bottom:1px solid var(--nova-accent); font-size:9px; letter-spacing:1.2px; font-weight:800; }
+.atelier-nova .nova-about-aside { margin-top:70px; color:var(--nova-muted); font-size:8px; letter-spacing:2px; }
+
+/* Service list: no service cards, just a high-end editorial price menu. */
+.atelier-nova .nova-services { padding:115px 10% 125px; background:color-mix(in srgb,var(--nova-paper) 88%,var(--nova-accent)); }
+.atelier-nova .nova-services-heading,.atelier-nova .nova-gallery-heading {
+  display:grid; grid-template-columns:1.4fr 1fr auto; align-items:end; gap:38px; margin-bottom:70px;
+}
+.atelier-nova .nova-services-heading h2,.atelier-nova .nova-gallery-heading h2 {
+  margin:24px 0 0; color:var(--nova-heading); font-family:var(--nova-heading-font);
+  font-size:clamp(58px,7vw,96px); line-height:.84; font-weight:400; letter-spacing:-.065em;
+}
+.atelier-nova .nova-services-heading h2 em,.atelier-nova .nova-gallery-heading h2 em { color:var(--nova-muted); font-weight:400; }
+.atelier-nova .nova-services-heading > p,.atelier-nova .nova-gallery-heading > p { max-width:340px; margin:0 0 4px; color:var(--nova-muted); font-size:12px; line-height:1.9; }
+.atelier-nova .nova-section-count { padding-bottom:7px; color:var(--nova-muted); font-size:8px; letter-spacing:1.5px; white-space:nowrap; }
+.atelier-nova .nova-price-group { display:grid; grid-template-columns:.75fr 1.65fr; gap:8%; padding:35px 0 42px; border-top:1px solid var(--nova-line); }
+.atelier-nova .nova-price-category { display:flex; align-items:baseline; gap:14px; }
+.atelier-nova .nova-price-category > span:first-child { color:var(--nova-accent); font-size:10px; font-weight:800; }
+.atelier-nova .nova-price-category h3 { margin:0; color:var(--nova-heading); font-family:var(--nova-heading-font); font-size:clamp(27px,3vw,42px); font-weight:400; letter-spacing:-.04em; }
+.atelier-nova .nova-price-category > span:last-child { display:none; }
+.atelier-nova .nova-price-items { min-width:0; }
+.atelier-nova .nova-price-row {
+  min-height:78px; display:grid; grid-template-columns:minmax(0,1fr) 75px 100px 20px;
+  align-items:center; gap:16px; border-bottom:1px solid var(--nova-line); transition:padding .2s ease;
+}
+.atelier-nova .nova-price-row:first-child { border-top:1px solid var(--nova-line); }
+.atelier-nova .nova-price-row:hover { padding-inline:8px; }
+.atelier-nova .nova-price-name { display:flex; flex-direction:column; gap:5px; min-width:0; }
+.atelier-nova .nova-price-name strong { color:var(--nova-text); font-size:13px; font-weight:700; }
+.atelier-nova .nova-price-name small { color:var(--nova-muted); font-size:9px; line-height:1.5; }
+.atelier-nova .nova-price-duration { color:var(--nova-muted); font-size:8px; letter-spacing:1px; white-space:nowrap; }
+.atelier-nova .nova-price-value { color:var(--nova-heading); font-size:12px; font-weight:700; text-align:right; white-space:nowrap; }
+.atelier-nova .nova-price-arrow { color:var(--nova-muted); justify-self:end; }
+.atelier-nova .nova-all-services { display:inline-flex; align-items:center; gap:18px; margin:35px 0 0 32%; padding:15px 0; border-bottom:1px solid var(--nova-accent); font-size:9px; letter-spacing:1.3px; font-weight:800; }
+.atelier-nova .nova-empty-services { color:var(--nova-muted); font-size:13px; }
+
+/* Art-directed staggered photo diary. */
+.atelier-nova .nova-gallery { padding:125px 8% 140px; }
+.atelier-nova .nova-gallery-heading { grid-template-columns:1.2fr 1fr auto; margin:0 2% 55px; }
+.atelier-nova .nova-gallery-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:15px; align-items:start; }
+.atelier-nova .nova-gallery-item { min-height:230px; height:clamp(250px,29vw,420px); position:relative; overflow:hidden; background:color-mix(in srgb,var(--nova-paper) 70%,var(--nova-ink)); }
+.atelier-nova .nova-gallery-item img { object-fit:cover; transition:transform .8s cubic-bezier(.2,.7,.2,1); }
+.atelier-nova .nova-gallery-item:hover img { transform:scale(1.045); }
+.atelier-nova .nova-gallery-item span { position:absolute; left:15px; bottom:15px; color:white; font-size:8px; letter-spacing:1.4px; font-weight:800; text-shadow:0 1px 5px rgba(0,0,0,.5); }
+.atelier-nova .nova-gallery-item-0 { grid-column:1 / span 7; height:clamp(360px,43vw,590px); }
+.atelier-nova .nova-gallery-item-1 { grid-column:9 / span 4; margin-top:100px; height:clamp(250px,29vw,390px); }
+.atelier-nova .nova-gallery-item-2 { grid-column:2 / span 4; margin-top:-35px; height:clamp(240px,27vw,370px); }
+.atelier-nova .nova-gallery-item-3 { grid-column:7 / span 6; margin-top:30px; height:clamp(280px,34vw,460px); }
+.atelier-nova .nova-gallery-item-4 { grid-column:3 / span 6; margin-top:12px; height:clamp(240px,27vw,370px); }
+
+/* Contrasting booking moment. */
+.atelier-nova .nova-booking-banner {
+  position:relative; isolation:isolate; overflow:hidden; min-height:480px; padding:95px 10%;
+  display:grid; grid-template-columns:100px minmax(0,1fr) auto; align-items:center; gap:35px;
+  background:var(--nova-ink); color:var(--nova-paper);
+}
+.atelier-nova .nova-booking-number { align-self:start; padding-top:10px; color:var(--nova-accent); font-family:var(--nova-heading-font); font-size:26px; }
+.atelier-nova .nova-booking-copy .nova-kicker { color:color-mix(in srgb,var(--nova-paper) 70%,transparent); }
+.atelier-nova .nova-booking-copy h2 { margin:25px 0 18px; color:var(--nova-paper); font-family:var(--nova-heading-font); font-size:clamp(56px,7vw,100px); font-weight:400; line-height:.85; letter-spacing:-.065em; }
+.atelier-nova .nova-booking-copy h2 em { color:var(--nova-accent); font-weight:400; }
+.atelier-nova .nova-booking-copy p { color:color-mix(in srgb,var(--nova-paper) 72%,transparent); font-size:12px; }
+.atelier-nova .nova-booking-banner > a { position:relative; z-index:2; display:flex; align-items:center; gap:18px; padding:22px 24px; background:var(--nova-accent); color:var(--nova-ink); font-size:9px; letter-spacing:1px; font-weight:800; white-space:nowrap; }
+.atelier-nova .nova-booking-watermark { position:absolute; z-index:-1; right:-20px; bottom:-110px; color:color-mix(in srgb,var(--nova-paper) 5%,transparent); font-family:var(--nova-heading-font); font-size:clamp(220px,32vw,460px); line-height:1; letter-spacing:-.1em; }
+
+/* Opening hours, footer and shared booking integrations retain StudioOS data. */
+.atelier-nova .salon-hours-section { background:var(--nova-paper); color:var(--nova-text); border-top:1px solid var(--nova-line); }
+.atelier-nova .salon-hours-heading h2 { color:var(--nova-heading); }
+.atelier-nova .salon-hours-heading h2 span,.atelier-nova .salon-hours-kicker { color:var(--nova-muted); }
+.atelier-nova .salon-hours-heading p,.atelier-nova .salon-hours-empty { color:var(--nova-muted); }
+.atelier-nova .salon-hours-card { background:transparent; border-color:var(--nova-line); }
+.atelier-nova .salon-hours-card h3 { color:var(--nova-heading); }
+.atelier-nova .salon-hours-row,.atelier-nova .salon-timeoff-row { border-color:var(--nova-line); }
+.atelier-nova .salon-hours-row strong,.atelier-nova .salon-timeoff-row strong { color:var(--nova-text); }
+.atelier-nova .salon-hours-row strong.is-closed,.atelier-nova .salon-timeoff-row strong { color:var(--nova-muted); }
+.atelier-nova .nova-footer { padding:53px 5% 23px; background:var(--nova-paper); color:var(--nova-text); border-top:1px solid var(--nova-line); }
+.atelier-nova .nova-footer-top { display:flex; justify-content:space-between; align-items:center; gap:35px; padding-bottom:37px; border-bottom:1px solid var(--nova-line); }
+.atelier-nova .nova-footer-top > div:first-child { display:flex; flex-direction:column; gap:8px; }
+.atelier-nova .nova-footer-top strong { font-size:19px; font-weight:800; letter-spacing:-.04em; }
+.atelier-nova .nova-footer-top span { color:var(--nova-muted); font-size:8px; letter-spacing:1.5px; }
+.atelier-nova .nova-footer-cta { display:flex; flex-direction:column; gap:12px; }
+.atelier-nova .nova-footer-cta a { display:flex; align-items:center; gap:9px; color:var(--nova-text); font-size:10px; font-weight:800; }
+.atelier-nova .nova-footer-bottom { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; padding-top:21px; color:var(--nova-muted); font-size:8px; letter-spacing:.5px; }
+.atelier-nova .nova-footer-bottom > span:nth-child(2) { display:flex; align-items:center; gap:6px; }
+
+@media (max-width: 1000px) {
+  .atelier-nova .nova-header { padding-inline:4%; gap:16px; }
+  .atelier-nova .nova-brand { min-width:0; }
+  .atelier-nova .nova-desktop-nav { gap:16px; }
+  .atelier-nova .nova-header-cta { padding-inline:12px; font-size:8px; }
+  .atelier-nova .nova-about { padding-inline:5%; }
+  .atelier-nova .nova-about-copy { margin-left:-35px; padding-left:50px; }
+  .atelier-nova .nova-services { padding-inline:7%; }
+  .atelier-nova .nova-gallery { padding-inline:6%; }
+  .atelier-nova .nova-booking-banner { padding-inline:7%; grid-template-columns:65px minmax(0,1fr); }
+  .atelier-nova .nova-booking-banner > a { grid-column:2; justify-self:start; }
+}
+@media (max-width: 760px) {
+  .atelier-nova .nova-utility { padding-inline:5%; font-size:7px; }
+  .atelier-nova .nova-utility > span:nth-child(2) { display:none; }
+  .atelier-nova .nova-header { min-height:70px; padding:8px 5%; }
+  .atelier-nova .nova-brand img { width:40px; height:40px; }
+  .atelier-nova .nova-desktop-nav,.atelier-nova .nova-header-cta { display:none; }
+  .atelier-nova .nova-menu-button { display:grid; place-items:center; width:42px; height:42px; border:1px solid var(--nova-line); background:transparent; color:var(--nova-text); }
+  .atelier-nova .nova-mobile-nav { display:flex; overflow:hidden; flex-direction:column; position:absolute; z-index:39; top:100px; left:0; right:0; padding:0 7%; background:var(--nova-paper); box-shadow:0 18px 25px rgba(0,0,0,.08); }
+  .atelier-nova .nova-mobile-nav a { display:flex; justify-content:space-between; padding:17px 0; border-bottom:1px solid var(--nova-line); font-size:10px; letter-spacing:1px; font-weight:800; }
+  .atelier-nova .nova-hero-full { min-height:690px; height:calc(88svh - 100px); max-height:850px; }
+  .atelier-nova .nova-hero-full > img { object-position:58% center; }
+  .atelier-nova .nova-hero-shade { background:linear-gradient(0deg,rgba(10,12,11,.78),rgba(10,12,11,.18) 85%); }
+  .atelier-nova .nova-hero-topline { top:22px; left:6%; right:6%; font-size:7px; letter-spacing:1.3px; }
+  .atelier-nova .nova-hero-overlay { left:7%; right:7%; top:auto; bottom:105px; transform:none; }
+  .atelier-nova .nova-hero-full h1 { margin:22px 0 23px; font-size:clamp(65px,16vw,105px); line-height:.82; }
+  .atelier-nova .nova-hero-bottom { align-items:flex-start; flex-direction:column; gap:20px; }
+  .atelier-nova .nova-hero-bottom p { font-size:11px; max-width:340px; }
+  .atelier-nova .nova-hero-button { min-height:49px; }
+  .atelier-nova .nova-hero-scroll { left:7%; bottom:25px; font-size:7px; }
+  .atelier-nova .nova-hero-caption { right:7%; bottom:28px; font-size:6px; }
+  .atelier-nova .nova-intro { min-height:0; padding:75px 7% 70px; display:block; }
+  .atelier-nova .nova-intro-index { margin-bottom:45px; font-size:7px; }
+  .atelier-nova .nova-intro-main h2 { margin:22px 0 38px; font-size:clamp(55px,13vw,82px); }
+  .atelier-nova .nova-intro-foot { align-items:flex-start; flex-direction:column; gap:22px; }
+  .atelier-nova .nova-intro-stamp { right:7%; top:25px; width:52px; height:52px; font-size:17px; }
+  .atelier-nova .nova-about { display:flex; flex-direction:column; padding:75px 7% 85px; }
+  .atelier-nova .nova-about-image { min-height:0; height:430px; width:100%; }
+  .atelier-nova .nova-about-copy { margin:-28px 0 0; padding:52px 7% 0; width:94%; align-self:flex-end; }
+  .atelier-nova .nova-about-copy h2 { font-size:clamp(52px,13vw,76px); }
+  .atelier-nova .nova-about-aside { margin-top:38px; }
+  .atelier-nova .nova-services { padding:78px 7% 85px; }
+  .atelier-nova .nova-services-heading,.atelier-nova .nova-gallery-heading { display:block; margin-bottom:40px; }
+  .atelier-nova .nova-services-heading h2,.atelier-nova .nova-gallery-heading h2 { font-size:clamp(58px,14vw,82px); }
+  .atelier-nova .nova-services-heading > p,.atelier-nova .nova-gallery-heading > p { margin-top:22px; }
+  .atelier-nova .nova-section-count { display:block; margin-top:22px; }
+  .atelier-nova .nova-price-group { display:block; padding:27px 0 32px; }
+  .atelier-nova .nova-price-category { margin-bottom:17px; }
+  .atelier-nova .nova-price-category h3 { font-size:32px; }
+  .atelier-nova .nova-price-row { min-height:75px; grid-template-columns:minmax(0,1fr) 54px 78px 15px; gap:7px; }
+  .atelier-nova .nova-price-name strong { font-size:11px; }
+  .atelier-nova .nova-price-name small { font-size:8px; }
+  .atelier-nova .nova-price-duration { font-size:7px; }
+  .atelier-nova .nova-price-value { font-size:10px; }
+  .atelier-nova .nova-price-arrow { width:13px; }
+  .atelier-nova .nova-all-services { margin:27px 0 0; }
+  .atelier-nova .nova-gallery { padding:78px 5% 90px; }
+  .atelier-nova .nova-gallery-heading { margin-inline:2%; }
+  .atelier-nova .nova-gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .atelier-nova .nova-gallery-item,.atelier-nova .nova-gallery-item-0,.atelier-nova .nova-gallery-item-1,.atelier-nova .nova-gallery-item-2,.atelier-nova .nova-gallery-item-3,.atelier-nova .nova-gallery-item-4 {
+    grid-column:span 1; margin:0; height:225px; min-height:225px;
+  }
+  .atelier-nova .nova-gallery-item-0 { grid-column:span 2; height:310px; }
+  .atelier-nova .nova-gallery-item-3 { grid-column:span 2; height:270px; }
+  .atelier-nova .nova-booking-banner { min-height:0; padding:75px 7% 85px; display:flex; flex-direction:column; align-items:flex-start; gap:24px; }
+  .atelier-nova .nova-booking-number { font-size:20px; }
+  .atelier-nova .nova-booking-copy h2 { font-size:clamp(55px,13vw,82px); }
+  .atelier-nova .nova-booking-banner > a { padding:19px 20px; }
+  .atelier-nova .nova-booking-watermark { right:-8px; bottom:-30px; font-size:200px; }
+  .atelier-nova .nova-footer { padding:43px 7% 22px; }
+  .atelier-nova .nova-footer-top { align-items:flex-start; flex-direction:column; gap:28px; }
+  .atelier-nova .nova-footer-bottom { justify-content:flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atelier-nova .nova-gallery-item img { transition:none; }
+}
