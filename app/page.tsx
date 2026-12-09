@@ -30,7 +30,7 @@ const steps = [
 ];
 
 function Brand() {
-  return <a className="brand" href="#" aria-label="Studio OS home"><span className="brand-mark">s</span><span className="brand-name">studio<span>OS</span></span></a>;
+  return <a className="brand" href="#" aria-label="Studio OS home"><span className="brand-mark"><img src="/logo.png" alt="" /></span><span className="brand-name">studio<span>OS</span></span></a>;
 }
 
 function Button({ children, secondary = false, href = "#platform" }: { children: React.ReactNode; secondary?: boolean; href?: string }) {
