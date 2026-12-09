@@ -150,3 +150,69 @@
   .template-preview-modal-header, .template-preview-modal-footer { padding: 12px 14px; }
   .template-view-hint { opacity: 1; transform: none; }
 }
+
+
+/* Premium framed cards for the website template gallery */
+.template-grid {
+  gap: 24px;
+  align-items: stretch;
+}
+.template-card-button {
+  padding: 12px;
+  border: 1px solid #e1e6dd;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(27, 38, 25, .07);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.template-card-button:hover,
+.template-card-button:focus-visible {
+  transform: translateY(-5px);
+  border-color: #c5d5ad;
+  box-shadow: 0 18px 38px rgba(27, 38, 25, .13);
+}
+.template-card-button .template-preview {
+  height: 285px;
+  border-radius: 11px;
+  background: #e9ece5;
+}
+.template-card-button .template-preview-image {
+  object-fit: cover;
+  object-position: top center;
+}
+.template-card-button .template-info {
+  padding: 17px 7px 8px;
+}
+.template-card-button .template-info h3 {
+  color: #202820;
+  font-size: 16px;
+  font-weight: 750;
+}
+.template-card-button .template-info p {
+  margin-top: 4px;
+  color: #7a8377;
+  font-size: 11px;
+}
+.template-card-button .template-arrow {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e3e9dd;
+  border-radius: 50%;
+  color: #526e3b;
+  background: #f7f9f4;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+.template-card-button:hover .template-arrow {
+  color: #172019;
+  background: #c5f36b;
+  border-color: #c5f36b;
+  transform: translateX(2px);
+}
+@media (max-width: 640px) {
+  .template-grid { gap: 16px; }
+  .template-card-button { padding: 9px; border-radius: 15px; }
+  .template-card-button .template-preview { height: 250px; }
+}
