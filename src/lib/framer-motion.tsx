@@ -111,7 +111,7 @@ export function AnimatePresence({ children }: { children: React.ReactNode }) {
 }
 
 export function useScroll(_options?: {
-  target?: React.RefObject<Element | null>;
+  target?: React.RefObject<any>;
   offset?: string[];
 }) {
   return { scrollYProgress: 0, scrollY: 0, scrollXProgress: 0, scrollX: 0 };
