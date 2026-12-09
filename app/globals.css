@@ -232,3 +232,15 @@
 .faq-question:hover span { color: var(--lime); }
 .faq-question:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
 .faq-answer p { max-width: 590px; margin: 0 30px 20px 0; color: #a5b0be; font-size: 12px; line-height: 1.8; }
+
+
+/* Dedicated FAQ page */
+.faq-page { min-height: 100vh; display: flex; flex-direction: column; }
+.faq-page-section { flex: 1; min-height: 65vh; display: flex; align-items: center; }
+.faq-page-section .faq-layout { width: 100%; }
+.faq-page-section h1 { font-size: clamp(42px, 5vw, 58px); margin: 16px 0; }
+.faq-page-section h1 em { color: var(--lime); }
+.faq-page-section .faq-layout > div:first-child > p { max-width: 330px; line-height: 1.8; }
+.faq-back-link { display: inline-flex; align-items: center; gap: 8px; color: #d1d9e3; font-size: 13px; }
+.faq-back-link:hover { color: var(--lime); }
+.faq-page .footer-bottom a { color: var(--lime); font-size: 11px; }
