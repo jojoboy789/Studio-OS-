@@ -15,7 +15,7 @@ export const houseOfFadesDefaultData: SalonWebsiteData = {
   },
 
   branding: {
-  logo: "/templates/house-of-fades/house-of-fades-logo.png",
+  logo: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=160&q=80",
   heroImage: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=2200&q=90",
   aboutImage: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1300&q=90",
   primaryColor: "#111111",
@@ -94,31 +94,31 @@ export const houseOfFadesDefaultData: SalonWebsiteData = {
   gallery: [
     {
       id: "gallery-1",
-      url: "/Gallerij/insta1.jpg",
+      url: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=85",
       alt: "House of Fades 1",
       active: true,
     },
     {
       id: "gallery-2",
-      url: "/Gallerij/insta2.jpg",
+      url: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=85",
       alt: "House of Fades 2",
       active: true,
     },
     {
       id: "gallery-3",
-      url: "/Gallerij/insta3.jpg",
+      url: "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=85",
       alt: "House of Fades 3",
       active: true,
     },
     {
       id: "gallery-4",
-      url: "/Gallerij/insta4.jpg",
+      url: "https://images.unsplash.com/photo-1593702295094-aea8c7c9f1d4?auto=format&fit=crop&w=900&q=85",
       alt: "House of Fades 4",
       active: true,
     },
     {
       id: "gallery-5",
-      url: "/Gallerij/insta5.jpg",
+      url: "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=900&q=85",
       alt: "House of Fades 5",
       active: true,
     },
