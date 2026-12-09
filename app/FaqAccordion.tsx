@@ -33,7 +33,7 @@ const questions = [
   },
   {
     question: "Kan ik producten verkopen via Studio OS?",
-    answer: "Ja. Je kunt producten beheren en verkopen via de kassa. Productbeheer en voorraad helpen je om je aanbod bij te houden."
+    answer: "Ja. Je kunt producten verkopen via het kassasysteem. De kassa is bedoeld om verkopen en betalingen te registreren en alles overzichtelijk bij te houden. Er is momenteel geen rechtstreekse koppeling met een fysieke betaalterminal. Een kaartbetaling via een aparte terminal moet je dus zelf uitvoeren en daarna in Studio OS registreren."
   },
   {
     question: "Welke abonnementen zijn er?",
