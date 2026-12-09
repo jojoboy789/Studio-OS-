@@ -4,6 +4,10 @@ import { ChevronDown } from "lucide-react";
 
 const questions = [
   {
+    question: "Hoe vraag ik Studio OS aan?",
+    answer: "Klik op ‘Vraag Studio OS aan’ en vul het aanvraagformulier in. Na je aanvraag ontvang je binnen ongeveer 24 uur een reactie van ons."
+  },
+  {
     question: "Voor welke salons is Studio OS bedoeld?",
     answer: "Studio OS is bedoeld voor salons die hun dagelijkse werking overzichtelijk willen beheren. Denk aan afspraken, klantgegevens, verkopen, producten en hun eigen salonwebsite."
   },
