@@ -53,3 +53,8 @@
 /* Agenda image in the how-it-works section */
 .workflow-image-wrap{position:relative;width:100%;overflow:hidden;border-radius:14px}
 .workflow-image{display:block;width:100%;height:auto;object-fit:contain;border-radius:14px;filter:drop-shadow(0 28px 45px rgba(0,0,0,.24))}
+\n
+/* Actual salon website template previews */
+.template-preview{padding:0;overflow:hidden;background:#171f29}
+.template-preview-image{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.template-preview .template-number{z-index:1;padding:5px 8px;border-radius:6px;background:rgba(15,20,27,.72);color:#fff;backdrop-filter:blur(8px)}
