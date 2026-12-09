@@ -1,0 +1,40 @@
+import type { SalonWebsiteData } from "../../house-of-fades/config/template.types";
+
+export const studioCollectiveDefaultData: SalonWebsiteData = {
+  business: { name: "Studio Collective", description: "Een plek waar stijl geen labels kent. Persoonlijke knip-, kleur-, baard- en verzorgingsbehandelingen voor iedereen.", address: "", postalCode: "", city: "", phone: "", email: "", instagram: "" },
+  branding: {
+    logo: "",
+    heroImage: "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=2200&q=90",
+    aboutImage: "https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=1400&q=90",
+    primaryColor: "#20231F", secondaryColor: "#F3F0E8", accentColor: "#B6B99A",
+    textColor: "#20231F", headingColor: "#20231F", mutedTextColor: "#77796F",
+    bodyFont: "Manrope", headingFont: "DM Serif Display",
+  },
+  services: [],
+  gallery: [
+    { id: "collective-1", url: "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=900&q=85", alt: "Studio sfeer", active: true },
+    { id: "collective-2", url: "https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=900&q=85", alt: "Styling", active: true },
+    { id: "collective-3", url: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=85", alt: "Barber craft", active: true },
+    { id: "collective-4", url: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=85", alt: "Hair care", active: true },
+  ],
+  copy: {
+    announcement: "A SPACE FOR EVERY STYLE",
+    navServices: "DIENSTEN", navAbout: "OVER ONS", navGallery: "STUDIO", navContact: "CONTACT",
+    brandTagline: "HAIR · BEAUTY · BARBER",
+    heroEyebrow: "GOOD HAIR HAS NO LABELS",
+    heroTitleFirst: "YOUR STYLE,", heroTitleSecond: "YOUR SPACE.",
+    heroDescription: "Een moderne salon voor iedereen. Persoonlijke aandacht, sterke skills en ruimte om helemaal jezelf te zijn.",
+    heroPrimaryButton: "BOEK JE AFSPRAAK", heroSecondaryButton: "ONTDEK DE DIENSTEN",
+    heroSideNote: "CUT · COLOUR · CARE · CONFIDENCE",
+    servicesEyebrow: "THE MENU", servicesTitleFirst: "MADE FOR", servicesTitleSecond: "YOUR STYLE.",
+    servicesDescription: "Van een frisse coupe tot kleur, styling en baardverzorging. Ontdek alle behandelingen en kies wat bij je past.",
+    aboutEyebrow: "OUR STUDIO", aboutTitleFirst: "ONE SPACE.", aboutTitleSecond: "EVERY STYLE.",
+    aboutSecondDescription: "Geen vaste regels of hokjes. Gewoon goed advies, vakmanschap en een behandeling die bij jou past.",
+    galleryEyebrow: "INSIDE THE STUDIO", galleryTitleFirst: "A LOOK", galleryTitleSecond: "AROUND.",
+    galleryDescription: "Een sfeerimpressie van onze studio en het werk waar we trots op zijn.",
+    bookingEyebrow: "YOUR NEXT LOOK STARTS HERE", bookingTitleFirst: "READY WHEN", bookingTitleSecond: "YOU ARE.",
+    bookingDescription: "Kies je behandeling en plan eenvoudig online je moment in.",
+    bookingButton: "PLAN JE AFSPRAAK", footerTagline: "GOOD HAIR. GOOD ENERGY.",
+    footerCtaLabel: "LET'S FIND YOUR NEXT LOOK.", footerCtaButton: "BOEK NU", footerBottomNote: "MADE FOR EVERY YOU.",
+  },
+};
