@@ -13,7 +13,7 @@ const questions = [
   },
   {
     question: "Zijn er kosten voor de eerste opstart?",
-    answer: "Ja. De persoonlijke opstart waarbij een medewerker bij jou in het salon langskomt, kost eenmalig €149 excl. btw. Dit bedrag staat los van je gekozen maandabonnement en omvat de eerste installatie, configuratie en uitleg over hoe Studio OS werkt."
+    answer: "De persoonlijke opstart aan huis kost eenmalig €149 excl. btw. Dit bedrag staat los van je gekozen maandabonnement en omvat de eerste installatie, configuratie en uitleg over hoe Studio OS werkt. De verplaatsing binnen Oost-Vlaanderen is inbegrepen. Ligt je salon buiten Oost-Vlaanderen, dan rekenen we €0,35 per kilometer aan voor het traject buiten de provinciegrens, zowel voor de heen- als de terugrit. Deze kilometervergoeding komt boven op de opstartvergoeding."
   },
   {
     question: "Moet ik zelf een website hebben?",
