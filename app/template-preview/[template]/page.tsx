@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import TemplatePreviewNotice from "../TemplatePreviewNotice";
 
 import HouseOfFades from "@/src/templates/house-of-fades/page";
 import HouseOfGlam from "@/src/templates/house-of-glam/page";
