@@ -1,0 +1,236 @@
+/* Studio Collective: modular studio directory, not a split-hero salon layout. */
+.studio-collective{min-height:100vh;background:var(--sc-paper);color:var(--sc-text-color);font-family:var(--sc-body);overflow:clip}
+.studio-collective *{box-sizing:border-box}
+.studio-collective a{color:inherit;text-decoration:none}
+.studio-collective button{font:inherit}
+.studio-collective img{display:block}
+.studio-collective .sc-rail{position:fixed;z-index:60;inset:0 auto 0 0;width:164px;background:var(--sc-ink);color:var(--sc-paper);display:flex;flex-direction:column;align-items:stretch;padding:18px 13px 20px;gap:0;box-shadow:5px 0 24px rgba(0,0,0,.08);transition:width .28s ease,padding .28s ease}
+.studio-collective .sc-rail-toggle{width:100%;min-height:34px;margin:0 0 18px;padding:0 9px;display:flex;align-items:center;justify-content:flex-end;gap:9px;border:0;background:transparent;color:var(--sc-paper);cursor:pointer;font-size:8px;font-weight:800;letter-spacing:1.5px}.studio-collective .sc-rail-toggle:hover,.studio-collective .sc-rail-toggle:focus-visible{color:var(--sc-accent);outline:none}.studio-collective .sc-rail-mark{width:54px;height:54px;margin:0 auto 25px;border:1px solid color-mix(in srgb,var(--sc-paper) 35%,transparent);border-radius:14px;display:grid;place-items:center;overflow:hidden;font:600 18px var(--sc-heading);background:color-mix(in srgb,var(--sc-paper) 6%,var(--sc-ink))}
+.studio-collective .sc-rail-mark img{width:100%;height:100%;object-fit:contain;padding:4px}
+.studio-collective .sc-rail-label{display:block;margin:0 0 24px;text-align:center;color:color-mix(in srgb,var(--sc-paper) 72%,transparent);font-size:8px;line-height:1.5;letter-spacing:1.7px;font-weight:700}
+.studio-collective .sc-rail nav{display:flex;flex-direction:column;gap:8px;margin:0}
+.studio-collective .sc-rail nav a{min-height:54px;padding:0 12px;display:flex;flex-direction:row;align-items:center;gap:13px;border:1px solid transparent;border-radius:8px;color:var(--sc-paper);transition:background .2s ease,border-color .2s ease}
+.studio-collective .sc-rail nav b{width:22px;flex:0 0 22px;font-size:10px;color:var(--sc-accent);font-variant-numeric:tabular-nums}
+.studio-collective .sc-rail nav span{writing-mode:horizontal-tb;transform:none;font-size:10px;letter-spacing:1.35px;font-weight:800;white-space:nowrap}
+.studio-collective .sc-rail nav a:nth-child(4) span,.studio-collective .sc-rail nav a:nth-child(5) span{font-size:7.5px;letter-spacing:.7px}.studio-collective .sc-rail nav a:hover,.studio-collective .sc-rail nav a:focus-visible{background:color-mix(in srgb,var(--sc-paper) 10%,var(--sc-ink));border-color:color-mix(in srgb,var(--sc-paper) 24%,transparent);outline:none}
+.studio-collective .sc-rail nav a.is-active{background:color-mix(in srgb,var(--sc-accent) 16%,var(--sc-ink));border-color:color-mix(in srgb,var(--sc-accent) 58%,transparent);box-shadow:inset 3px 0 0 var(--sc-accent);color:var(--sc-paper)}
+.studio-collective .sc-rail nav a.is-active b{color:var(--sc-ink);background:var(--sc-accent);border-radius:4px;padding:5px 3px;text-align:center}
+.studio-collective .sc-rail nav a.is-active span{color:var(--sc-accent)}
+.studio-collective.sc-rail-collapsed .sc-rail nav a.is-active{box-shadow:inset 0 -3px 0 var(--sc-accent);background:color-mix(in srgb,var(--sc-accent) 17%,var(--sc-ink))}
+.studio-collective.sc-rail-collapsed .sc-rail nav a.is-active b{padding:6px 5px}
+.studio-collective .sc-rail-bottom{margin-top:auto;padding-top:20px;text-align:center;font-size:8px;letter-spacing:1.5px;color:color-mix(in srgb,var(--sc-paper) 70%,transparent)}
+.studio-collective .sc-main{margin-left:164px;min-width:0;transition:margin-left .28s ease}
+.studio-collective.sc-rail-collapsed .sc-rail{width:62px;padding:14px 7px 18px}
+.studio-collective.sc-rail-collapsed .sc-rail-toggle{justify-content:center;padding:0;margin-bottom:16px}
+.studio-collective.sc-rail-collapsed .sc-rail-toggle span,.studio-collective.sc-rail-collapsed .sc-rail-label,.studio-collective.sc-rail-collapsed .sc-rail nav span,.studio-collective.sc-rail-collapsed .sc-rail-bottom{display:none}
+.studio-collective.sc-rail-collapsed .sc-rail-mark{width:40px;height:40px;margin-bottom:25px;border-radius:10px}
+.studio-collective.sc-rail-collapsed .sc-rail nav{gap:9px}
+.studio-collective.sc-rail-collapsed .sc-rail nav a{min-height:42px;padding:0;justify-content:center;border-radius:6px}
+.studio-collective.sc-rail-collapsed .sc-rail nav b{width:auto;flex:0 0 auto;font-size:9px}
+.studio-collective.sc-rail-collapsed .sc-main{margin-left:62px}
+.studio-collective .sc-topline{height:30px;padding:0 4.5%;display:flex;justify-content:space-between;align-items:center;gap:20px;background:var(--sc-ink);color:var(--sc-paper);font-size:8px;letter-spacing:1.6px}
+.studio-collective .sc-mobile-header,.studio-collective .sc-mobile-nav{display:none}
+.studio-collective .sc-kicker{display:inline-block;color:var(--sc-muted);font-size:9px;letter-spacing:1.8px;font-weight:800}
+.studio-collective .sc-index,.studio-collective .sc-section-count{color:var(--sc-muted);font-size:8px;letter-spacing:1.5px;font-weight:700}
+
+/* Masthead first, then a multi-panel image collage. No text-left/photo-right split. */
+.studio-collective .sc-hero{padding:42px 5.2% 28px}
+.studio-collective .sc-hero-heading{max-width:1450px;margin:0 auto}
+.studio-collective .sc-hero-overline{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.studio-collective .sc-hero h1{max-width:1250px;margin:26px 0 17px;color:var(--sc-heading-color);font:400 clamp(74px,12vw,178px)/.79 var(--sc-heading);letter-spacing:-.085em}
+.studio-collective .sc-hero h1 em{color:var(--sc-accent);font-weight:400}
+.studio-collective .sc-hero-subline{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:32px}
+.studio-collective .sc-hero-subline p{max-width:420px;margin:0;color:var(--sc-muted);font-size:12px;line-height:1.9}
+.studio-collective .sc-hero-subline>a{display:flex;align-items:center;gap:12px;padding-bottom:8px;border-bottom:1px solid var(--sc-accent);font-size:8px;letter-spacing:1.4px;font-weight:800;white-space:nowrap}
+.studio-collective .sc-collage{display:grid;grid-template-columns:minmax(0,7fr) minmax(170px,2.1fr) minmax(130px,1.8fr);grid-template-rows:minmax(260px,34vw);gap:10px}
+.studio-collective .sc-collage-main,.studio-collective .sc-collage-secondary{position:relative;overflow:hidden;background:color-mix(in srgb,var(--sc-paper) 75%,var(--sc-ink))}
+.studio-collective .sc-collage-main img,.studio-collective .sc-collage-secondary img{object-fit:cover}
+.studio-collective .sc-collage-main:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.32))}
+.studio-collective .sc-collage-tag,.studio-collective .sc-collage-number,.studio-collective .sc-collage-secondary>span{position:absolute;z-index:2;bottom:15px;color:#fff;font-size:7px;letter-spacing:1.5px;font-weight:800}
+.studio-collective .sc-collage-tag{left:16px;padding:11px 13px;background:var(--sc-paper);color:var(--sc-ink)}
+.studio-collective .sc-collage-number{right:16px}
+.studio-collective .sc-collage-note{display:flex;flex-direction:column;justify-content:space-between;padding:20px 17px;background:var(--sc-accent);color:var(--sc-ink)}
+.studio-collective .sc-collage-note .sc-kicker{color:color-mix(in srgb,var(--sc-ink) 70%,transparent);font-size:7px}
+.studio-collective .sc-collage-note strong{font:400 clamp(23px,2.6vw,37px)/.98 var(--sc-heading);letter-spacing:-.04em}
+.studio-collective .sc-collage-note p{font-size:10px;line-height:1.7;color:color-mix(in srgb,var(--sc-ink) 75%,transparent)}
+.studio-collective .sc-collage-note>a{display:flex;align-items:center;gap:8px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--sc-ink) 30%,transparent);font-size:7px;letter-spacing:1px;font-weight:800}
+.studio-collective .sc-collage-secondary{min-height:0}
+.studio-collective .sc-collage-secondary>span{left:12px;writing-mode:vertical-rl;transform:rotate(180deg);bottom:13px;text-shadow:0 1px 5px rgba(0,0,0,.5)}
+.studio-collective .sc-hero-footer{display:flex;justify-content:space-between;gap:20px;padding-top:18px;color:var(--sc-muted);font-size:7px;letter-spacing:1.5px;font-weight:700}
+.studio-collective .sc-hero-footer span:last-child{display:flex;align-items:center;gap:8px}
+
+/* Manifesto is an oversized typographic poster with a graphic monogram. */
+.studio-collective .sc-manifesto{position:relative;overflow:hidden;min-height:500px;padding:90px 10%;display:grid;grid-template-columns:.7fr 2fr .7fr;gap:4%;align-items:start;background:var(--sc-ink);color:var(--sc-paper)}
+.studio-collective .sc-manifesto-index{display:flex;flex-direction:column;gap:12px;color:var(--sc-accent);font-size:8px;letter-spacing:1.5px}
+.studio-collective .sc-manifesto-index span:first-child{font:400 30px var(--sc-heading)}
+.studio-collective .sc-manifesto-copy .sc-kicker{color:var(--sc-accent)}
+.studio-collective .sc-manifesto-copy h2{margin:23px 0 27px;color:var(--sc-paper);font:400 clamp(55px,8vw,112px)/.85 var(--sc-heading);letter-spacing:-.07em}
+.studio-collective .sc-manifesto-copy h2 em{color:var(--sc-accent);font-weight:400}
+.studio-collective .sc-manifesto-copy>p{max-width:480px;color:color-mix(in srgb,var(--sc-paper) 75%,transparent);font-size:11px;line-height:1.9}
+.studio-collective .sc-manifesto-copy>a{display:inline-flex;align-items:center;gap:13px;margin-top:22px;padding-bottom:9px;border-bottom:1px solid var(--sc-accent);color:var(--sc-paper);font-size:8px;letter-spacing:1.2px;font-weight:800}
+.studio-collective .sc-manifesto-graphic{align-self:center;justify-self:end;position:relative;width:clamp(110px,15vw,210px);aspect-ratio:1;border:1px solid color-mix(in srgb,var(--sc-paper) 35%,transparent);border-radius:50%;display:grid;place-items:center;transform:rotate(-12deg)}
+.studio-collective .sc-manifesto-graphic span{font:400 clamp(40px,6vw,82px) var(--sc-heading);color:var(--sc-accent)}
+.studio-collective .sc-manifesto-graphic i{position:absolute;top:3%;right:5%;font-size:20px;color:var(--sc-accent)}
+
+/* Service directory: grouped indexes with live names, durations and prices. */
+.studio-collective .sc-services{padding:110px 8% 100px}
+.studio-collective .sc-services-head{display:grid;grid-template-columns:1.3fr 1fr auto;gap:35px;align-items:end;margin-bottom:65px}
+.studio-collective .sc-services-head h2,.studio-collective .sc-gallery-head h2{margin:18px 0 0;color:var(--sc-heading-color);font:400 clamp(58px,7vw,100px)/.85 var(--sc-heading);letter-spacing:-.07em}
+.studio-collective .sc-services-head h2 em,.studio-collective .sc-gallery-head h2 em{color:var(--sc-accent);font-weight:400}
+.studio-collective .sc-services-head>p,.studio-collective .sc-gallery-head>p{max-width:340px;margin:0;color:var(--sc-muted);font-size:11px;line-height:1.9}
+.studio-collective .sc-section-count{white-space:nowrap;padding-bottom:5px}
+.studio-collective .sc-service-group{display:grid;grid-template-columns:.7fr 1.7fr;gap:7%;padding:32px 0 40px;border-top:1px solid color-mix(in srgb,var(--sc-ink) 20%,transparent)}
+.studio-collective .sc-service-group-title{display:flex;align-items:baseline;gap:13px}
+.studio-collective .sc-service-group-title>span:first-child{color:var(--sc-accent);font-size:9px;font-weight:800}
+.studio-collective .sc-service-group-title h3{margin:0;color:var(--sc-heading-color);font:400 clamp(25px,3vw,39px) var(--sc-heading);letter-spacing:-.04em}
+.studio-collective .sc-service-group-title>span:last-child{display:none}
+.studio-collective .sc-service-row{min-height:74px;display:grid;grid-template-columns:28px minmax(0,1fr) 65px 85px 18px;align-items:center;gap:13px;border-bottom:1px solid color-mix(in srgb,var(--sc-ink) 13%,transparent);transition:padding .2s ease}
+.studio-collective .sc-service-row:first-child{border-top:1px solid color-mix(in srgb,var(--sc-ink) 13%,transparent)}
+.studio-collective .sc-service-row:hover{padding-inline:7px}
+.studio-collective .sc-service-no,.studio-collective .sc-service-duration{color:var(--sc-muted);font-size:8px;letter-spacing:1px}
+.studio-collective .sc-service-name{display:flex;flex-direction:column;gap:4px;min-width:0}
+.studio-collective .sc-service-name strong{color:var(--sc-text-color);font-size:12px}
+.studio-collective .sc-service-name small{color:var(--sc-muted);font-size:9px;line-height:1.5}
+.studio-collective .sc-service-price{text-align:right;color:var(--sc-heading-color);font-size:11px;white-space:nowrap}
+.studio-collective .sc-service-arrow{justify-self:end;color:var(--sc-accent)}
+.studio-collective .sc-services-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:28px}
+.studio-collective .sc-services-bottom>span{color:var(--sc-muted);font-size:7px;letter-spacing:1.4px}
+.studio-collective .sc-services-bottom>a{display:flex;align-items:center;gap:12px;padding-bottom:8px;border-bottom:1px solid var(--sc-accent);font-size:8px;letter-spacing:1px;font-weight:800}
+.studio-collective .sc-empty{color:var(--sc-muted);font-size:12px}
+
+/* The photo journal uses a loose, staggered layout rather than equal tiles. */
+.studio-collective .sc-gallery{padding:100px 7% 130px;background:color-mix(in srgb,var(--sc-paper) 87%,var(--sc-accent))}
+.studio-collective .sc-gallery-head{display:flex;align-items:end;justify-content:space-between;gap:35px;margin:0 2% 55px}
+.studio-collective .sc-gallery-mosaic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:13px;align-items:start}
+.studio-collective .sc-gallery-item{margin:0;min-width:0}
+.studio-collective .sc-gallery-item>div{height:clamp(220px,28vw,390px);position:relative;overflow:hidden;background:color-mix(in srgb,var(--sc-paper) 70%,var(--sc-ink))}
+.studio-collective .sc-gallery-item img{object-fit:cover;transition:transform .7s ease}
+.studio-collective .sc-gallery-item:hover img{transform:scale(1.04)}
+.studio-collective .sc-gallery-item figcaption{display:flex;gap:10px;padding-top:11px;color:var(--sc-muted);font-size:8px;letter-spacing:1px}
+.studio-collective .sc-gallery-item figcaption span{color:var(--sc-accent);font-weight:800}
+.studio-collective .sc-gallery-item-0{grid-column:1/span 5}
+.studio-collective .sc-gallery-item-1{grid-column:7/span 6;margin-top:85px}
+.studio-collective .sc-gallery-item-1>div{height:clamp(260px,32vw,440px)}
+.studio-collective .sc-gallery-item-2{grid-column:2/span 4;margin-top:25px}
+.studio-collective .sc-gallery-item-3{grid-column:8/span 5;margin-top:-30px}
+
+/* High contrast collective booking panel. */
+.studio-collective .sc-booking{position:relative;isolation:isolate;overflow:hidden;min-height:440px;padding:85px 10%;display:grid;grid-template-columns:.5fr 2fr;gap:5%;align-items:start;background:var(--sc-accent);color:var(--sc-ink)}
+.studio-collective .sc-booking-index{display:flex;flex-direction:column;gap:10px;color:color-mix(in srgb,var(--sc-ink) 65%,transparent);font-size:8px;letter-spacing:1.5px}
+.studio-collective .sc-booking-index span:first-child{font:400 30px var(--sc-heading)}
+.studio-collective .sc-booking-content .sc-kicker{color:color-mix(in srgb,var(--sc-ink) 70%,transparent)}
+.studio-collective .sc-booking-content h2{margin:22px 0;color:var(--sc-ink);font:400 clamp(62px,8vw,112px)/.83 var(--sc-heading);letter-spacing:-.07em}
+.studio-collective .sc-booking-content h2 em{font-weight:400;color:color-mix(in srgb,var(--sc-ink) 60%,var(--sc-paper))}
+.studio-collective .sc-booking-content p{color:color-mix(in srgb,var(--sc-ink) 75%,transparent);font-size:11px}
+.studio-collective .sc-booking-content>a{display:inline-flex;align-items:center;gap:18px;margin-top:20px;padding:18px 22px;background:var(--sc-ink);color:var(--sc-paper);font-size:8px;letter-spacing:1.2px;font-weight:800}
+.studio-collective .sc-booking-watermark{position:absolute;z-index:-1;right:4%;bottom:-.3em;color:color-mix(in srgb,var(--sc-ink) 8%,transparent);font:400 clamp(180px,30vw,420px)/1 var(--sc-heading);letter-spacing:-.1em}
+
+/* Live hours, salon contact and social links. */
+.studio-collective .salon-hours-section{background:var(--sc-paper);color:var(--sc-text-color);padding:75px 7%;border-top:1px solid color-mix(in srgb,var(--sc-ink) 15%,transparent)}
+.studio-collective .salon-hours-inner{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:.8fr 1.2fr;gap:6vw}
+.studio-collective .salon-hours-kicker{color:var(--sc-accent);font-size:9px;font-weight:800;letter-spacing:.18em}
+.studio-collective .salon-hours-heading h2{margin:22px 0 14px;color:var(--sc-heading-color);font:400 clamp(42px,5vw,68px)/.95 var(--sc-heading);letter-spacing:-.05em}
+.studio-collective .salon-hours-heading h2 span,.studio-collective .salon-hours-heading p,.studio-collective .salon-hours-empty{color:var(--sc-muted)}
+.studio-collective .salon-hours-heading p{font-size:12px;line-height:1.8}
+.studio-collective .salon-hours-details{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.studio-collective .salon-hours-card{padding:22px;border:1px solid color-mix(in srgb,var(--sc-ink) 18%,transparent);background:transparent}
+.studio-collective .salon-hours-card h3{margin:0 0 17px;color:var(--sc-heading-color);font-size:10px;letter-spacing:.15em}
+.studio-collective .salon-hours-row,.studio-collective .salon-timeoff-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid color-mix(in srgb,var(--sc-ink) 13%,transparent);font-size:11px}
+.studio-collective .salon-hours-row:last-child,.studio-collective .salon-timeoff-row:last-child{border-bottom:0}
+.studio-collective .salon-hours-row strong,.studio-collective .salon-timeoff-row strong{color:var(--sc-text-color);font-size:10px;white-space:nowrap}
+.studio-collective .salon-hours-row strong.is-closed,.studio-collective .salon-timeoff-row strong{color:var(--sc-accent)}
+
+/* Footer as a studio contact directory. */
+.studio-collective .sc-footer{padding:55px 7% 20px;background:var(--sc-ink);color:var(--sc-paper)}
+.studio-collective .sc-footer-top{display:flex;justify-content:space-between;align-items:end;gap:25px;padding-bottom:35px;border-bottom:1px solid color-mix(in srgb,var(--sc-paper) 20%,transparent)}
+.studio-collective .sc-footer-top>div{display:flex;flex-direction:column;gap:9px}
+.studio-collective .sc-footer-top .sc-kicker{color:var(--sc-accent)}
+.studio-collective .sc-footer-top strong{font:400 clamp(32px,5vw,58px) var(--sc-heading);letter-spacing:-.04em}
+.studio-collective .sc-footer-top small{color:color-mix(in srgb,var(--sc-paper) 65%,transparent);font-size:8px;letter-spacing:1.5px}
+.studio-collective .sc-footer-book{display:flex;align-items:center;gap:13px;padding:16px 19px;background:var(--sc-accent);color:var(--sc-ink);font-size:8px;letter-spacing:1px;font-weight:800}
+.studio-collective .sc-footer-action{display:flex;flex-direction:column;align-items:flex-end;gap:12px}.studio-collective .sc-footer-cta-label{color:color-mix(in srgb,var(--sc-paper) 72%,transparent);font-size:8px;letter-spacing:1.6px;font-weight:700;text-align:right}
+.studio-collective .sc-footer-details{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:34px 0}
+.studio-collective .sc-footer-details>div{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.studio-collective .sc-footer-details>div>span{color:var(--sc-accent);font-size:8px;letter-spacing:1.5px;font-weight:800}
+.studio-collective .sc-footer-details p,.studio-collective .sc-footer-details a{margin:0;color:color-mix(in srgb,var(--sc-paper) 78%,transparent);font-size:11px}
+.studio-collective .sc-footer-details a{display:flex;align-items:center;gap:7px}
+.studio-collective .sc-footer-bottom{display:flex;justify-content:space-between;gap:20px;padding-top:17px;border-top:1px solid color-mix(in srgb,var(--sc-paper) 20%,transparent);color:color-mix(in srgb,var(--sc-paper) 60%,transparent);font-size:7px;letter-spacing:1.2px}
+
+@media(max-width:1000px){
+ .studio-collective .sc-collage{grid-template-columns:minmax(0,6fr) minmax(160px,2fr);grid-template-rows:minmax(260px,40vw)}
+ .studio-collective .sc-collage-secondary{display:none}
+ .studio-collective .sc-services{padding-inline:6%}
+ .studio-collective .sc-service-group{grid-template-columns:.6fr 1.8fr;gap:4%}
+ .studio-collective .sc-manifesto{padding-inline:7%;grid-template-columns:.5fr 2fr .6fr}
+}
+@media(max-width:760px){
+ .studio-collective .sc-rail{display:none}
+ .studio-collective .sc-main{margin-left:0}
+ .studio-collective .sc-topline{height:27px;padding-inline:5%;font-size:7px}
+ .studio-collective .sc-mobile-header{height:68px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid color-mix(in srgb,var(--sc-ink) 15%,transparent)}
+ .studio-collective .sc-mobile-header>a{font:600 20px var(--sc-heading);color:var(--sc-heading-color)}
+ .studio-collective .sc-mobile-header button{width:40px;height:40px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--sc-ink) 20%,transparent);background:transparent;color:var(--sc-ink)}
+ .studio-collective .sc-mobile-nav{position:absolute;z-index:55;left:0;right:0;display:flex;flex-direction:column;padding:10px 6% 20px;background:var(--sc-paper);box-shadow:0 15px 25px rgba(0,0,0,.08)}
+ .studio-collective .sc-mobile-nav a{padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--sc-ink) 15%,transparent);font-size:10px;letter-spacing:1px;font-weight:800}
+ .studio-collective .sc-hero{padding:35px 5% 22px}
+ .studio-collective .sc-hero h1{font-size:clamp(64px,14vw,105px);margin:24px 0 18px}
+ .studio-collective .sc-hero-subline{align-items:flex-start;flex-direction:column;gap:17px}
+ .studio-collective .sc-collage{grid-template-columns:minmax(0,1fr) minmax(110px,.42fr);grid-template-rows:390px}
+ .studio-collective .sc-collage-note{padding:15px 12px}
+ .studio-collective .sc-collage-note strong{font-size:24px}
+ .studio-collective .sc-collage-note p{font-size:9px}
+ .studio-collective .sc-hero-footer{font-size:6px}
+ .studio-collective .sc-manifesto{min-height:0;padding:65px 7%;grid-template-columns:1fr auto;gap:25px}
+ .studio-collective .sc-manifesto-index{grid-column:1/-1;flex-direction:row;align-items:center}
+ .studio-collective .sc-manifesto-index span:first-child{font-size:23px}
+ .studio-collective .sc-manifesto-copy h2{font-size:clamp(53px,12vw,82px)}
+ .studio-collective .sc-manifesto-graphic{width:90px;align-self:end}
+ .studio-collective .sc-manifesto-graphic span{font-size:38px}
+ .studio-collective .sc-services{padding:75px 6%}
+ .studio-collective .sc-services-head{display:block;margin-bottom:38px}
+ .studio-collective .sc-services-head h2,.studio-collective .sc-gallery-head h2{font-size:clamp(55px,12vw,82px)}
+ .studio-collective .sc-services-head>p{margin-top:20px}
+ .studio-collective .sc-section-count{display:block;margin-top:15px}
+ .studio-collective .sc-service-group{display:block;padding:25px 0 30px}
+ .studio-collective .sc-service-group-title{margin-bottom:15px}
+ .studio-collective .sc-service-group-title h3{font-size:30px}
+ .studio-collective .sc-service-row{grid-template-columns:22px minmax(0,1fr) 48px 66px 14px;gap:7px;min-height:70px}
+ .studio-collective .sc-service-name strong{font-size:10px}
+ .studio-collective .sc-service-name small{font-size:8px}
+ .studio-collective .sc-service-duration{font-size:7px}
+ .studio-collective .sc-service-price{font-size:9px}
+ .studio-collective .sc-service-arrow{width:13px}
+ .studio-collective .sc-services-bottom{align-items:flex-start;flex-direction:column}
+ .studio-collective .sc-gallery{padding:75px 5% 90px}
+ .studio-collective .sc-gallery-head{display:block;margin-bottom:35px}
+ .studio-collective .sc-gallery-head>p{margin-top:18px;font-size:10px}
+ .studio-collective .sc-gallery-mosaic{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .studio-collective .sc-gallery-item-0,.studio-collective .sc-gallery-item-1,.studio-collective .sc-gallery-item-2,.studio-collective .sc-gallery-item-3{grid-column:span 1;margin:0}
+ .studio-collective .sc-gallery-item-0>div,.studio-collective .sc-gallery-item-2>div{height:245px}
+ .studio-collective .sc-gallery-item-1>div,.studio-collective .sc-gallery-item-3>div{height:205px}
+ .studio-collective .sc-booking{min-height:0;padding:65px 7%;grid-template-columns:1fr;gap:25px}
+ .studio-collective .sc-booking-index{flex-direction:row;align-items:center}
+ .studio-collective .sc-booking-index span:first-child{font-size:23px}
+ .studio-collective .sc-booking-content h2{font-size:clamp(58px,13vw,88px)}
+ .studio-collective .sc-booking-watermark{font-size:180px;right:-3%;bottom:-.2em}
+ .studio-collective .salon-hours-section{padding:60px 6%}
+ .studio-collective .salon-hours-inner{grid-template-columns:1fr;gap:25px}
+ .studio-collective .salon-hours-details{grid-template-columns:1fr}
+ .studio-collective .sc-footer{padding:45px 6% 20px}
+ .studio-collective .sc-footer-top{align-items:flex-start;flex-direction:column}.studio-collective .sc-footer-action{align-items:flex-start}.studio-collective .sc-footer-cta-label{text-align:left}
+ .studio-collective .sc-footer-details{grid-template-columns:1fr 1fr;gap:25px}
+ .studio-collective .sc-footer-bottom{flex-wrap:wrap;font-size:6px}
+}
+@media(max-width:420px){
+ .studio-collective .sc-topline span:last-child{display:none}
+ .studio-collective .sc-hero-overline{font-size:7px}
+ .studio-collective .sc-hero h1{font-size:58px}
+ .studio-collective .sc-collage{grid-template-columns:minmax(0,1fr) 105px;grid-template-rows:330px;gap:7px}
+ .studio-collective .sc-collage-note strong{font-size:20px}
+ .studio-collective .sc-service-row{grid-template-columns:17px minmax(0,1fr) 42px 60px 12px;gap:5px}
+ .studio-collective .sc-service-name small{display:none}
+ .studio-collective .sc-gallery-item-0>div,.studio-collective .sc-gallery-item-2>div{height:205px}
+ .studio-collective .sc-gallery-item-1>div,.studio-collective .sc-gallery-item-3>div{height:175px}
+ .studio-collective .sc-footer-details{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.studio-collective .sc-gallery-item img{transition:none}.studio-collective .sc-service-row{transition:none}}
