@@ -216,3 +216,19 @@
   .template-card-button { padding: 9px; border-radius: 15px; }
   .template-card-button .template-preview { height: 250px; }
 }
+
+
+/* Accessible interactive FAQ accordion */
+.faq-items .faq-item { border-bottom: 1px solid #3b4652; }
+.faq-items .faq-item:first-child { border-top: 1px solid #3b4652; }
+.faq-question {
+  width: 100%; min-height: 66px; padding: 18px 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  border: 0; background: transparent; color: #f7f9fc; text-align: left;
+  cursor: pointer; font: 600 14px/1.5 system-ui, sans-serif;
+}
+.faq-question svg { width: 18px; height: 18px; flex: 0 0 auto; color: var(--lime); transition: transform .22s ease; }
+.faq-item.is-open .faq-question svg { transform: rotate(180deg); }
+.faq-question:hover span { color: var(--lime); }
+.faq-question:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+.faq-answer p { max-width: 590px; margin: 0 30px 20px 0; color: #a5b0be; font-size: 12px; line-height: 1.8; }
