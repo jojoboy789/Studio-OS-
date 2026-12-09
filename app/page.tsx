@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import {
   ArrowRight, CalendarDays, ChartLine, Check, ChevronDown,
   Globe2, Package, Sparkles, Users, WalletCards,
@@ -14,10 +17,10 @@ const features = [
 ];
 
 const templates = [
-  { name: "House of Fades", image: "/House%20of%20fades.png", alt: "Website template House of Fades", type: "Tijdloos & verfijnd", number: "01" },
-  { name: "Studio Collective", image: "/Studio%20Collective.png", alt: "Website template Studio Collective", type: "Warm & natuurlijk", number: "02" },
-  { name: "House of Glam", image: "/House%20of%20Glam.png", alt: "Website template House of Glam", type: "Modern & uitgesproken", number: "03" },
-  { name: "Atelier Nova", image: "/Atelier%20Nova.png", alt: "Website template Atelier Nova", type: "Een nieuwe template", number: "04" },
+  { id: "house-of-fades", name: "House of Fades", image: "/House%20of%20fades.png", alt: "Website template House of Fades", type: "Tijdloos & verfijnd", number: "01" },
+  { id: "studio-collective", name: "Studio Collective", image: "/Studio%20Collective.png", alt: "Website template Studio Collective", type: "Warm & natuurlijk", number: "02" },
+  { id: "house-of-glam", name: "House of Glam", image: "/House%20of%20Glam.png", alt: "Website template House of Glam", type: "Modern & uitgesproken", number: "03" },
+  { id: "atelier-nova", name: "Atelier Nova", image: "/Atelier%20Nova.png", alt: "Website template Atelier Nova", type: "Een nieuwe template", number: "04" },
 ];
 
 const steps = [
@@ -47,6 +50,8 @@ function DashboardMockup() {
 }
 
 export default function Home() {
+  const [activeTemplate, setActiveTemplate] = useState<(typeof templates)[number] | null>(null);
+
   return (
     <main>
       <div className="announcement"><Sparkles size={14}/> <span>Alles voor jouw salon, eindelijk op één plek.</span> <a href="#platform">Ontdek Studio OS <ArrowRight size={13}/></a></div>
@@ -89,7 +94,8 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="templates section-pad" id="templates"><div className="container"><div className="templates-head"><div><span className="eyebrow">JOUW SALON, JOUW STIJL</span><h2>Een website die voelt<br/><em>als jouw salon.</em></h2><p>Ontdek de verschillende websiteontwerpen en kies de uitstraling die bij jouw salon past.</p></div><a className="text-link" href="#contact">Alle templates bekijken <ArrowRight size={16}/></a></div><div className="template-grid">{templates.map(t=><article className="template-card" key={t.name}><div className="template-preview"><img src={t.image} alt={t.alt} className="template-preview-image" loading="lazy"/><span className="template-number">{t.number}</span></div><div className="template-info"><div><h3>{t.name}</h3><p>{t.type}</p></div><a href="#contact" aria-label={`Meer over ${t.name}`}><ArrowRight size={18}/></a></div></article>)}</div><div className="template-footnote"><span><Sparkles size={15}/> Meer templates volgen.</span><span>Alle ontwerpen zijn aanpasbaar aan jouw salon.</span></div></div></section>
+      <section className="templates section-pad" id="templates"><div className="container"><div className="templates-head"><div><span className="eyebrow">JOUW SALON, JOUW STIJL</span><h2>Een website die voelt<br/><em>als jouw salon.</em></h2><p>Ontdek de verschillende websiteontwerpen en kies de uitstraling die bij jouw salon past.</p></div><a className="text-link" href="#contact">Alle templates bekijken <ArrowRight size={16}/></a></div><div className="template-grid">{templates.map(t=><button type="button" className="template-card template-card-button" key={t.id} onClick={() => setActiveTemplate(t)} aria-label={`Bekijk voorbeeld van ${t.name}`}><div className="template-preview"><img src={t.image} alt={t.alt} className="template-preview-image" loading="lazy"/><span className="template-number">{t.number}</span><span className="template-view-hint">Bekijk voorbeeld <ArrowRight size={14}/></span></div><div className="template-info"><div><h3>{t.name}</h3><p>{t.type}</p></div><span className="template-arrow"><ArrowRight size={18}/></span></div></button>)}</div><div className="template-footnote"><span><Sparkles size={15}/> Meer templates volgen.</span><span>Alle ontwerpen zijn aanpasbaar aan jouw salon.</span></div></div></section>
+      {activeTemplate && <div className="template-preview-modal" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setActiveTemplate(null); }}><section className="template-preview-dialog" role="dialog" aria-modal="true" aria-labelledby="template-preview-title"><header className="template-preview-modal-header"><div><span className="eyebrow">WEBSITETEMPLATE</span><h2 id="template-preview-title">{activeTemplate.name}</h2><p>{activeTemplate.type}</p></div><button type="button" className="template-preview-close" onClick={() => setActiveTemplate(null)} aria-label="Voorbeeld sluiten">×</button></header><div className="template-preview-modal-body"><iframe src={`https://studioos-salon.web.app/template-preview/${activeTemplate.id}`} title={`Voorbeeld ${activeTemplate.name}`} loading="lazy"/></div><footer className="template-preview-modal-footer"><span>Dit is een voorbeeld van het ontwerp.</span><button type="button" className="button button-secondary" onClick={() => setActiveTemplate(null)}>Sluiten</button></footer></section></div>}
       <section className="closing-cta" id="contact"><div className="container closing-inner"><div><span className="eyebrow">KLAAR VOOR DE VOLGENDE STAP?</span><h2>Geef je salon de ruimte<br/>om <em>te groeien.</em></h2><p>Ontdek hoe Studio OS jouw dagelijkse werking eenvoudiger maakt.</p></div><Button>Ontdek Studio OS <ArrowRight size={16}/></Button><div className="cta-orb"/></div></section>
       <section className="faq section-pad" id="faq"><div className="container faq-layout"><div><span className="eyebrow">GOEDE VRAAG</span><h2>Veelgestelde<br/><em>vragen.</em></h2><p>Een eerste kennismaking met Studio OS.</p></div><div className="faq-items"><details><summary>Voor welke salons is Studio OS bedoeld?<ChevronDown/></summary><p>Studio OS wordt ontwikkeld voor salons die hun afspraken, klanten, verkopen en online uitstraling graag op één plek beheren.</p></details><details><summary>Moet ik zelf een website hebben?<ChevronDown/></summary><p>Nee. Je kunt starten vanuit één van de beschikbare websitetemplates en die later laten aansluiten bij de uitstraling van je salon.</p></details><details><summary>Kan ik mijn eigen foto's gebruiken?<ChevronDown/></summary><p>Ja. De templates zijn bedoeld als basis die je later kunt aanvullen met je eigen foto's, teksten en saloninformatie.</p></details><details><summary>Welke functies zitten in Studio OS?<ChevronDown/></summary><p>De centrale onderdelen zijn planning, klantenbeheer, kassa, producten en voorraad, rapporten en je salonwebsite.</p></details></div></div></section>
       <footer className="site-footer"><div className="container footer-main"><div><Brand/><p>Meer tijd voor je salon.<br/>Minder gedoe achter de schermen.</p></div><div className="footer-links"><a href="#platform">Platform</a><a href="#hoe-werkt-het">Hoe werkt het?</a><a href="#templates">Templates</a><a href="#abonnementen">Abonnementen</a><a href="#faq">FAQ</a></div><div className="footer-note">Contactgegevens en sociale links<br/>worden in een volgende stap toegevoegd.</div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} Studio OS. Alle rechten voorbehouden.</span><span>Met aandacht gemaakt voor salons.</span></div></footer>
