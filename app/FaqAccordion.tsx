@@ -3,10 +3,46 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
 const questions = [
-  { question: "Voor welke salons is Studio OS bedoeld?", answer: "Studio OS wordt ontwikkeld voor salons die hun afspraken, klanten, verkopen en online uitstraling graag op één plek beheren." },
-  { question: "Moet ik zelf een website hebben?", answer: "Nee. Je kunt starten vanuit één van de beschikbare websitetemplates en die later laten aansluiten bij de uitstraling van je salon." },
-  { question: "Kan ik mijn eigen foto's gebruiken?", answer: "Ja. De templates zijn bedoeld als basis die je later kunt aanvullen met je eigen foto's, teksten en saloninformatie." },
-  { question: "Welke functies zitten in Studio OS?", answer: "De centrale onderdelen zijn planning, klantenbeheer, kassa, producten en voorraad, rapporten en je salonwebsite." }
+  {
+    question: "Voor welke salons is Studio OS bedoeld?",
+    answer: "Studio OS is bedoeld voor salons die hun dagelijkse werking overzichtelijk willen beheren. Denk aan afspraken, klantgegevens, verkopen, producten en hun eigen salonwebsite."
+  },
+  {
+    question: "Hoe werkt de start?",
+    answer: "Bij de eerste opstart komt een medewerker bij jou in het salon langs om Studio OS samen met jou in te stellen. Zo helpen we je op weg met de inrichting van je omgeving. Voor deze opstart aan huis wordt een aparte vergoeding aangerekend."
+  },
+  {
+    question: "Zijn er kosten voor de eerste opstart?",
+    answer: "Ja. De persoonlijke opstart waarbij een medewerker bij jou langskomt, is betalend. De vergoeding voor deze begeleiding staat los van je gekozen maandabonnement. Vraag ons naar de actuele prijs."
+  },
+  {
+    question: "Moet ik zelf een website hebben?",
+    answer: "Nee. Je kunt een salonwebsite laten opzetten op basis van een van de beschikbare Studio OS-templates. Je kiest de stijl die bij je salon past."
+  },
+  {
+    question: "Kan ik mijn eigen foto's en teksten gebruiken?",
+    answer: "Ja. Je salonwebsite kan worden aangevuld met je eigen foto's, teksten, diensten en saloninformatie, zodat de website bij jouw zaak past."
+  },
+  {
+    question: "Welke functies zitten in Studio OS?",
+    answer: "Studio OS brengt verschillende onderdelen samen: afsprakenplanning, klantenbeheer, kassa, product- en voorraadbeheer, rapporten en je salonwebsite. Welke mogelijkheden je kunt gebruiken, hangt af van je abonnement en eventuele uitbreidingen."
+  },
+  {
+    question: "Kan ik afspraken en klantgegevens beheren?",
+    answer: "Ja. Studio OS bevat een agenda voor je afspraken en een klantenbeheer waarin je klantgegevens en historiek kunt bijhouden."
+  },
+  {
+    question: "Kan ik producten verkopen via Studio OS?",
+    answer: "Ja. Je kunt producten beheren en verkopen via de kassa. Productbeheer en voorraad helpen je om je aanbod bij te houden."
+  },
+  {
+    question: "Welke abonnementen zijn er?",
+    answer: "Er zijn drie abonnementen: Starter, Professional en Premium. Ze verschillen in inbegrepen mogelijkheden en het aantal medewerkers. Je vindt de actuele inhoud en maandprijzen op de abonnementenpagina."
+  },
+  {
+    question: "Kan ik mijn abonnement uitbreiden?",
+    answer: "Ja. Er zijn optionele add-ons beschikbaar, bijvoorbeeld om extra medewerkers toe te voegen of een eigen domeinnaam aan je salonwebsite te koppelen."
+  }
 ];
 
 export default function FaqAccordion() {
