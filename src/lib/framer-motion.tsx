@@ -90,11 +90,11 @@ export const motion = new Proxy({} as Record<string, React.ComponentType<any>>, 
             else if (forwardedRef) (forwardedRef as React.MutableRefObject<HTMLElement | null>).current = node;
           },
           style: mergedStyle,
-          onMouseEnter: whileHover ? (event: React.MouseEvent) => {
+          onMouseEnter: whileHover ? (event: React.MouseEvent<HTMLElement>) => {
             const hoverStyle = toCssValue(whileHover);
             Object.assign(event.currentTarget.style, hoverStyle);
           } : rest.onMouseEnter,
-          onMouseLeave: whileHover ? (event: React.MouseEvent) => {
+          onMouseLeave: whileHover ? (event: React.MouseEvent<HTMLElement>) => {
             Object.assign(event.currentTarget.style, mergedStyle);
           } : rest.onMouseLeave,
         });
