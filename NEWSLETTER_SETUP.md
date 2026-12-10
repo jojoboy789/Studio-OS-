@@ -30,7 +30,7 @@ Run this from a secure terminal, using the same bot token already configured for
 ```bash
 curl -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setWebhook" \
   -d "url=https://YOUR-DOMAIN/api/telegram/webhook" \
-  -d "secret_token=$TELEGRAM_WEBHOOK_SECRET" \\
+  -d "secret_token=$TELEGRAM_WEBHOOK_SECRET" \
   -d 'allowed_updates=["message","callback_query"]'
 ```
 
