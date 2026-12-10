@@ -20,6 +20,7 @@ export default function CookieConsent() {
   const [open,setOpen] = useState(false);
   const [analytics,setAnalytics] = useState(false);
   useEffect(() => { const saved=readConsent(); setConsent(saved); setAnalytics(saved?.analytics??false); setReady(true); }, []);
+  useEffect(() => { const openSettings=()=>{setAnalytics(readConsent()?.analytics??false);setOpen(true);}; window.addEventListener("studio-os-open-cookie-settings",openSettings); return ()=>window.removeEventListener("studio-os-open-cookie-settings",openSettings); }, []);
   useEffect(() => {
     if (!ready || !consent?.analytics) return;
     if (!document.getElementById("studio-os-google-analytics")) {
