@@ -51,7 +51,7 @@ async function sendNewsletter(title: string, content: string) {
   return result.id || "onbekend";
 }
 
-export async function POST(request: Request) {
+export async function POST(request: Request) {\n  let errorChatId: number | undefined;
   const secret = process.env.TELEGRAM_WEBHOOK_SECRET;
   if (secret && request.headers.get("x-telegram-bot-api-secret-token") !== secret) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -60,7 +60,7 @@ export async function POST(request: Request) {
   try {
     const update = await request.json() as { message?: TelegramMessage };
     const message = update.message;
-    const chatId = message?.chat?.id;
+    const chatId = message?.chat?.id;\n    errorChatId = chatId;
     const text = message?.text?.trim() || "";
     if (!message || !chatId || !text) return NextResponse.json({ ok: true });
 
@@ -88,8 +88,8 @@ export async function POST(request: Request) {
 
     if (repliedTo.startsWith("✍️ Titel: ")) {
       const title = repliedTo.slice("✍️ Titel: ".length).split("\n")[0].trim();
-      if (text.length < 10 || text.length > 12000) {
-        await sendTelegram(chatId, "De inhoud moet minimaal 10 tekens bevatten en mag maximaal 12.000 tekens lang zijn. Antwoord opnieuw op de inhoudsvraag.");
+      if (text.length < 10 || text.length > 2800) {
+        await sendTelegram(chatId, "De inhoud moet minimaal 10 tekens bevatten en mag maximaal 2.800 tekens lang zijn. Antwoord opnieuw op de inhoudsvraag.");
         return NextResponse.json({ ok: true });
       }
       const preview = `📨 CONTROLEER JE NIEUWSBRIEF\n\n[TITEL]\n${title}\n\n[INHOUD]\n${text}\n\nWil je deze nieuwsbrief naar alle ingeschrevenen versturen? Antwoord JA om te verzenden of NEE om te annuleren.`;
