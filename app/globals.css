@@ -331,3 +331,38 @@
 .application-success h2 { margin: 15px 0 8px; font-size: 30px; color: #202820; }
 .application-success p { margin: 0; color: #70796d; line-height: 1.7; }
 @media(max-width:600px) { .application-section { padding-inline: 16px; } .application-fields, .application-options, .application-review { grid-template-columns: 1fr; } .application-field.full, .application-options .application-field, .application-review .application-response-note { grid-column: auto; } .application-card { padding: 21px 17px; } .application-card-title h3 { font-size: 19px; } }
+
+
+/* Studio OS launch announcement and newsletter modal */
+.newsletter-overlay{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:22px;background:rgba(5,9,13,.78);backdrop-filter:blur(12px);animation:newsletterFade .25s ease}
+.newsletter-dialog{position:relative;width:min(520px,100%);overflow:hidden;padding:clamp(30px,6vw,52px);border:1px solid rgba(197,243,107,.22);border-radius:24px;background:radial-gradient(ellipse at 100% 0%,rgba(197,243,107,.12),transparent 42%),linear-gradient(145deg,#202a35,#121922 75%);box-shadow:0 32px 100px rgba(0,0,0,.5);animation:newsletterRise .35s ease}
+.newsletter-close{position:absolute;top:17px;right:17px;width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.12);border-radius:50%;background:rgba(255,255,255,.05);color:#eaf0e8;cursor:pointer}
+.newsletter-close:hover{background:rgba(255,255,255,.12)}
+.newsletter-decoration{height:42px;display:flex;align-items:center;gap:8px;margin-bottom:27px;color:var(--lime)}
+.newsletter-decoration>span{width:39px;height:39px;display:grid;place-items:center;border:1px solid rgba(197,243,107,.25);border-radius:12px;background:rgba(197,243,107,.1)}
+.newsletter-decoration i{width:5px;height:5px;border-radius:50%;background:var(--lime);opacity:.6}
+.newsletter-kicker{display:block;color:var(--lime);font-size:10px;font-weight:800;letter-spacing:.18em}
+.newsletter-dialog h2{margin:13px 0 16px;color:#f7f9fc;font-size:clamp(34px,7vw,48px);line-height:1.08;letter-spacing:-.055em}
+.newsletter-dialog h2 em{color:var(--lime);font-style:normal}
+.newsletter-intro,.newsletter-success>p{margin:0 0 25px;color:#b1bdc8;font-size:14px;line-height:1.8}
+.newsletter-form{display:grid;gap:11px}
+.newsletter-form>label:first-child{color:#e8eee6;font-size:12px;font-weight:700}
+.newsletter-input-wrap{height:52px;display:flex;align-items:center;gap:11px;padding:0 15px;border:1px solid #465363;border-radius:11px;background:rgba(7,12,18,.48);color:#aab8a0}
+.newsletter-input-wrap:focus-within{border-color:var(--lime);box-shadow:0 0 0 3px rgba(197,243,107,.1)}
+.newsletter-input-wrap input{width:100%;height:100%;border:0;outline:0;background:transparent;color:#fff;font:14px system-ui,sans-serif}
+.newsletter-input-wrap input::placeholder{color:#788594}
+.newsletter-consent{display:flex;align-items:flex-start;gap:9px;margin:5px 0;color:#aab5c1;font-size:11px;font-weight:400!important;line-height:1.6}
+.newsletter-consent input{width:15px;height:15px;flex:0 0 auto;margin:2px 0 0;accent-color:var(--lime)}
+.newsletter-submit{min-height:50px;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:5px;padding:0 20px;border:0;border-radius:999px;background:var(--lime);color:#182018;font:750 13px system-ui,sans-serif;cursor:pointer;transition:transform .2s,background .2s}
+.newsletter-submit:hover{transform:translateY(-2px);background:#d4ff83}
+.newsletter-submit:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.newsletter-submit span{font-size:18px}
+.newsletter-privacy{margin:14px 0 0;color:#84919e;text-align:center;font-size:10px}
+.newsletter-message{margin:0;color:#ffc2b8;font-size:12px;line-height:1.5}
+.newsletter-success{text-align:center;padding-top:12px}
+.newsletter-success>svg{margin:0 auto 20px;color:var(--lime)}
+.newsletter-success .newsletter-submit{width:100%;margin-top:24px}
+@keyframes newsletterFade{from{opacity:0}to{opacity:1}}
+@keyframes newsletterRise{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:480px){.newsletter-overlay{padding:12px}.newsletter-dialog{padding:34px 24px;border-radius:19px}.newsletter-dialog h2{font-size:36px}}
+@media(prefers-reduced-motion:reduce){.newsletter-overlay,.newsletter-dialog{animation:none}}
