@@ -14,11 +14,11 @@ export default function AlgemeneVoorwaarden() {
         <h1>Algemene voorwaarden</h1>
         <p className="legal-updated">Laatst bijgewerkt: 10 december 2026 · Werkversie</p>
 
-        <p><strong>Belangrijk:</strong> deze voorwaarden zijn een werkversie en moeten vóór publicatie juridisch worden nagekeken. De identificatiegegevens van de aanbieder moeten nog worden aangevuld.</p>
+        <p><strong>Belangrijk:</strong> deze voorwaarden zijn een werkversie en moeten vóór publicatie juridisch worden nagekeken. De onderneming en btw-identificatie zijn nog in aanvraag. De btw-vrijstellingsregeling is pas van toepassing nadat ze correct is aangevraagd en effectief geldt.</p>
 
         <h2>1. Aanbieder en toepassingsgebied</h2>
-        <p>Studio OS wordt aangeboden door Captured By Jonas Group, gevestigd te Rimeir 57, 9260 Wichelen, België. Contact: <a href="mailto:hello@capturedcode.com">hello@capturedcode.com</a>. Het officiële ondernemingsnummer, btw-nummer en telefoonnummer moeten hier nog worden ingevuld.</p>
-        <p>Deze voorwaarden gelden voor het gebruik van Studio OS, de salonsoftware, bijhorende functies, salonwebsites, templates en optionele uitbreidingen. Studio OS kan worden gebruikt door professionele klanten (B2B) en door particuliere klanten (B2C). Waar een bepaling alleen voor één type klant geldt, wordt dat uitdrukkelijk vermeld.</p>
+        <p>Studio OS wordt aangeboden door Captured By Jonas Group, gevestigd te Rimeir 57, 9260 Wichelen, België. Contact: <a href="mailto:hello@capturedcode.com">hello@capturedcode.com</a>. Het ondernemingsnummer en btw-identificatienummer worden toegevoegd zodra de registratie is afgerond. Het telefoonnummer kan later worden aangevuld.</p>
+        <p>Deze voorwaarden gelden voor het gebruik van Studio OS, de salonsoftware, bijhorende functies, salonwebsites, templates en optionele uitbreidingen. Studio OS wordt bij de lancering aangeboden aan klanten in België, zowel professionele klanten (B2B) als particuliere klanten (B2C). Internationale verkoop is bij de start niet voorzien. Waar een bepaling alleen voor één type klant geldt, wordt dat uitdrukkelijk vermeld.</p>
         <p>Door een abonnement aan te vragen en de betaling te voltooien, aanvaardt de klant deze voorwaarden. De toepasselijke abonnementskeuze, prijs, inbegrepen functies en eventuele add-ons worden vóór de start meegedeeld.</p>
 
         <h2>2. De dienst</h2>
@@ -29,18 +29,18 @@ export default function AlgemeneVoorwaarden() {
         <h2>3. Abonnementen en tarieven</h2>
         <p>De huidige standaardtarieven voor de abonnementen zijn:</p>
         <ul>
-          <li><strong>Starter:</strong> € 30 per maand, inclusief btw.</li>
-          <li><strong>Professional:</strong> € 59 per maand, inclusief btw.</li>
-          <li><strong>Premium:</strong> € 99 per maand, inclusief btw.</li>
+          <li><strong>Starter:</strong> € 30 per maand.</li>
+          <li><strong>Professional:</strong> € 59 per maand.</li>
+          <li><strong>Premium:</strong> € 99 per maand.</li>
         </ul>
-        <p>De huidige optionele add-ons zijn (alle prijzen inclusief btw):</p>
+        <p>De huidige optionele add-ons zijn:</p>
         <ul>
           <li>Extra 5 medewerkers: € 6,34 per maand.</li>
           <li>Extra 10 medewerkers: € 13,42 per maand.</li>
           <li>Extra 20 medewerkers: € 24,65 per maand.</li>
           <li>Eigen domeinnaam: € 4,53 per maand.</li>
         </ul>
-        <p>Add-ons worden alleen aangerekend wanneer de klant ze kiest. De hierboven vermelde add-onprijzen zijn inclusief btw. De tarieven op de website zijn de actuele tarieven; een individueel aanbod of bevestiging kan een andere overeengekomen prijs bevatten.</p>
+        <p>Add-ons worden alleen aangerekend wanneer de klant ze kiest. De vermelde bedragen zijn de huidige klantprijzen. Zolang Captured By Jonas Group rechtsgeldig onder de Belgische btw-vrijstellingsregeling voor kleine ondernemingen valt, wordt geen btw aan de klant aangerekend. De factuur vermeldt dan de wettelijk vereiste verwijzing naar de bijzondere vrijstellingsregeling. Als het btw-statuut wijzigt, worden de prijzen en de btw-vermelding vooraf duidelijk meegedeeld. De tarieven op de website zijn de actuele tarieven; een individueel aanbod of bevestiging kan een andere overeengekomen prijs bevatten.</p>
         <p>Captured By Jonas Group kan toekomstige tarieven aanpassen. Een prijswijziging geldt niet stilzwijgend met terugwerkende kracht. De klant wordt vooraf geïnformeerd over een prijswijziging die zijn lopende abonnement beïnvloedt. De klant kan vóór de ingangsdatum opzeggen tegen het einde van de reeds betaalde abonnementsperiode. Dwingende wettelijke consumentenrechten blijven onverlet.</p>
 
         <h2>4. Bestelling, betaling en startdatum</h2>
