@@ -106,6 +106,39 @@ export default function Home() {
       <NewsletterPopup/>
       <ApplicationWizard/>
       <section className="faq section-pad" id="faq"><div className="container faq-layout"><div><span className="eyebrow">GOEDE VRAAG</span><h2>Veelgestelde<br/><em>vragen.</em></h2><p>Een eerste kennismaking met Studio OS.</p></div><FaqAccordion/></div></section>
+      <section className="founders section-pad" id="founders">
+        <div className="container">
+          <div className="founders-heading">
+            <span className="eyebrow">DE MENSEN ACHTER STUDIO OS</span>
+            <h2>Een sterk idee.<br/><em>Twee mensen, één visie.</em></h2>
+            <p>Studio OS groeit uit een gedeelde passie om salons slimmer te laten werken. Maak kennis met de gezichten achter het platform.</p>
+          </div>
+          <div className="founders-grid">
+            <article className="founder-card">
+              <div className="founder-portrait founder-portrait-jonas" aria-label="Portretfoto van Jonas volgt">
+                <span className="founder-monogram">J</span>
+                <span className="founder-photo-note">FOTO VOLGT</span>
+              </div>
+              <div className="founder-details">
+                <span className="founder-role">CO-FOUNDER · TECHNOLOGIE</span>
+                <h3>Jonas</h3>
+                <p>Webdeveloper en de technische kracht achter Studio OS. Bouwt aan een gebruiksvriendelijk platform dat de dagelijkse werking van salons eenvoudiger maakt.</p>
+              </div>
+            </article>
+            <article className="founder-card">
+              <div className="founder-portrait founder-portrait-nado" aria-label="Portretfoto van Nado volgt">
+                <span className="founder-monogram">N</span>
+                <span className="founder-photo-note">FOTO VOLGT</span>
+              </div>
+              <div className="founder-details">
+                <span className="founder-role">CO-FOUNDER · SALONRELATIES</span>
+                <h3>Nado</h3>
+                <p>Denkt mee over de visie en ontwikkeling van Studio OS en brengt het platform naar salons. Legt contact met salonhouders, luistert naar hun noden en helpt hen ontdekken wat Studio OS kan betekenen.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
       <footer className="site-footer"><div className="container footer-main"><div><Brand/><p>Meer tijd voor je salon.<br/>Minder gedoe achter de schermen.</p></div><div className="footer-links"><a href="#platform">Platform</a><a href="#hoe-werkt-het">Hoe werkt het?</a><a href="#templates">Templates</a><a href="#abonnementen">Abonnementen</a><Link href="/faq">FAQ</Link></div><div className="footer-note">Contactgegevens en sociale links<br/>worden in een volgende stap toegevoegd.</div></div><FooterNewsletter/><div className="container footer-bottom"><span>© {new Date().getFullYear()} Studio OS. Alle rechten voorbehouden.</span><span>Met aandacht gemaakt voor salons.</span></div></footer>
     </main>
   );
