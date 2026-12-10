@@ -1,0 +1,69 @@
+import { NextResponse } from "next/server";
+
+const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (char) => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+}[char] ?? char));
+
+export async function POST(request: Request) {
+  try {
+    const body = await request.json().catch(() => null) as { email?: unknown; consent?: unknown } | null;
+    const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
+    if (!/^\S+@\S+\.\S+$/.test(email) || body?.consent !== true) {
+      return NextResponse.json({ error: "Vul een geldig e-mailadres in en geef toestemming voor de nieuwsbrief." }, { status: 400 });
+    }
+
+    const apiKey = process.env.RESEND_API_KEY;
+    const from = process.env.RESEND_FROM_EMAIL || "Hello@capturedcode.com";
+    const audienceId = process.env.RESEND_AUDIENCE_ID;
+    if (!apiKey || !audienceId) {
+      console.error("Newsletter configuration missing: RESEND_API_KEY or RESEND_AUDIENCE_ID");
+      return NextResponse.json({ error: "Inschrijven is tijdelijk niet beschikbaar. Probeer het later opnieuw." }, { status: 503 });
+    }
+
+    const headers = { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" };
+    const contactResponse = await fetch("https://api.resend.com/contacts", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        email,
+        audience_id: audienceId,
+        unsubscribed: false,
+        properties: { source: "Studio OS website", consented_at: new Date().toISOString() },
+      }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(12000),
+    });
+    const contactResult = await contactResponse.json().catch(() => ({})) as { message?: string };
+    if (!contactResponse.ok) {
+      const duplicate = contactResponse.status === 409 || /already exists|already been taken|duplicate/i.test(contactResult.message || "");
+      if (!duplicate) {
+        console.error("Resend contact creation failed:", contactResult);
+        return NextResponse.json({ error: "Je inschrijving kon niet worden opgeslagen. Probeer het opnieuw." }, { status: 502 });
+      }
+    }
+
+    const safeEmail = escapeHtml(email);
+    const emailResponse = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        from,
+        to: [email],
+        subject: "Bedankt voor je inschrijving bij Studio OS",
+        html: `<div style="margin:0;padding:40px 16px;background:#f4f6f0;font-family:Arial,sans-serif;color:#202820"><div style="max-width:560px;margin:0 auto;padding:38px;background:#fff;border-radius:18px"><p style="color:#718b50;font-size:12px;font-weight:bold;letter-spacing:2px">STUDIO OS</p><h1 style="font-size:30px;line-height:1.2">Bedankt voor je inschrijving!</h1><p style="font-size:16px;line-height:1.7">Hoi,</p><p style="font-size:16px;line-height:1.7">Leuk dat je op de hoogte wilt blijven van Studio OS. We bouwen volop aan het platform en verwachten de komende maanden van start te kunnen gaan.</p><p style="font-size:16px;line-height:1.7">Zodra er nieuws is, hoor je als eerste van ons.</p><p style="font-size:14px;color:#71806c">Je schreef je in met ${safeEmail}.</p><p style="margin-top:30px;font-size:14px">Tot snel,<br/><strong>Team Studio OS</strong></p></div></div>`,
+      }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(12000),
+    });
+    const emailResult = await emailResponse.json().catch(() => ({}));
+    if (!emailResponse.ok) {
+      console.error("Resend confirmation email failed:", emailResult);
+      return NextResponse.json({ error: "Je inschrijving is opgeslagen, maar de bevestigingsmail kon niet worden verstuurd. Neem contact met ons op." }, { status: 502 });
+    }
+
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    console.error("Newsletter signup failed:", error);
+    return NextResponse.json({ error: "Er ging iets mis bij je inschrijving. Probeer het opnieuw." }, { status: 500 });
+  }
+}
