@@ -1664,11 +1664,6 @@ main .salon-hours-empty { margin: 0; }
 
 
 /* Instagram links for the House of Fades team. */
-main .footer-socials {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 9px;
 }
 main .footer-social-button {
   display: inline-flex;
