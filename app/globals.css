@@ -595,3 +595,5 @@
 .legal-footer-links{display:flex;gap:22px;margin-top:45px;padding-top:22px;border-top:1px solid var(--line);font-size:12px}
 @media(max-width:760px){.cookie-banner{left:12px;right:12px;bottom:12px;display:block;padding:19px}.cookie-actions{justify-content:stretch;margin-top:15px}.cookie-button{flex:1;padding:0 10px}.cookie-banner h2{font-size:22px}.cookie-modal{padding:23px}.legal-page{padding:32px 20px 60px}}
 .application-privacy-ack{display:flex;align-items:flex-start;gap:10px;margin:18px 0;padding:13px;border:1px solid #465363;border-radius:10px;color:#aeb9c7;font-size:11px;line-height:1.6}.application-privacy-ack input{flex:none;margin-top:3px;accent-color:var(--lime)}.application-privacy-ack a{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+.footer-cookie-link{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.footer-cookie-link:hover{color:var(--lime)}
