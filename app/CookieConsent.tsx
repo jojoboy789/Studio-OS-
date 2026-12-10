@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 type Consent = { necessary: true; analytics: boolean; updatedAt: string };
 declare global { interface Window { gtag?: (...args: unknown[]) => void; dataLayer?: unknown[] } }
 const KEY = "studio-os-cookie-consent-v1";
-const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-F9QMN35TL4";
 function readConsent(): Consent | null {
   try {
     const raw = localStorage.getItem(KEY);
