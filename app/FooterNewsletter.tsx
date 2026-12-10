@@ -13,11 +13,6 @@ export default function FooterNewsletter() {
   const [unsubscribeConfirm, setUnsubscribeConfirm] = useState(false);
   const [unsubscribeStatus, setUnsubscribeStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [unsubscribeMessage, setUnsubscribeMessage] = useState("");
-  const [unsubscribeOpen, setUnsubscribeOpen] = useState(false);
-  const [unsubscribeEmail, setUnsubscribeEmail] = useState("");
-  const [unsubscribeConfirm, setUnsubscribeConfirm] = useState(false);
-  const [unsubscribeStatus, setUnsubscribeStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
-  const [unsubscribeMessage, setUnsubscribeMessage] = useState("");
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
