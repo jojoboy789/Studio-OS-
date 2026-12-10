@@ -40,6 +40,17 @@ export async function POST(request: Request) {
         console.error("Resend contact creation failed:", contactResult);
         return NextResponse.json({ error: "Je inschrijving kon niet worden opgeslagen. Probeer het opnieuw." }, { status: 502 });
       }
+      const addToSegment = await fetch(`https://api.resend.com/contacts/${encodeURIComponent(email)}/segments/${segmentId}`, {
+        method: "POST",
+        headers,
+        cache: "no-store",
+        signal: AbortSignal.timeout(12000),
+      });
+      if (!addToSegment.ok) {
+        const segmentError = await addToSegment.json().catch(() => ({}));
+        console.error("Resend contact segment assignment failed:", segmentError);
+        return NextResponse.json({ error: "Je e-mailadres bestaat al, maar kon niet aan de nieuwsbriefgroep worden toegevoegd. Neem contact met ons op." }, { status: 502 });
+      }
     }
 
     const safeEmail = escapeHtml(email);
