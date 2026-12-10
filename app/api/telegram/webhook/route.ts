@@ -1,6 +1,14 @@
 import { NextResponse } from "next/server";
+import { setApplicationFormOpen } from "@/src/lib/firebase-admin";
 
 export const runtime = "nodejs";
+
+type TelegramCallbackQuery = {
+  id: string;
+  data?: string;
+  from?: { id?: number; is_bot?: boolean };
+  message?: { chat?: { id?: number } };
+};
 
 type TelegramMessage = {
   text?: string;
@@ -26,6 +34,22 @@ async function sendTelegram(chatId: number, text: string, extra: Record<string, 
 const htmlEscape = (value: string) => value.replace(/[&<>"']/g, (char) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
 }[char] ?? char));
+
+async function answerCallbackQuery(callbackQueryId: string, text: string) {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  if (!token) throw new Error("TELEGRAM_BOT_TOKEN ontbreekt.");
+  const response = await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ callback_query_id: callbackQueryId, text }),
+    cache: "no-store",
+    signal: AbortSignal.timeout(10000),
+  });
+  const result = await response.json().catch(() => null) as { ok?: boolean; description?: string } | null;
+  if (!response.ok || result?.ok !== true) {
+    throw new Error(result?.description || "Telegram-keuze kon niet worden bevestigd.");
+  }
+}
 
 async function sendNewsletter(title: string, content: string) {
   const apiKey = process.env.RESEND_API_KEY;
@@ -59,7 +83,41 @@ export async function POST(request: Request) {
   }
 
   try {
-    const update = await request.json() as { message?: TelegramMessage };
+    const update = await request.json() as { message?: TelegramMessage; callback_query?: TelegramCallbackQuery };
+
+    if (update.callback_query) {
+      const callback = update.callback_query;
+      const callbackChatId = callback.message?.chat?.id;
+      errorChatId = callbackChatId;
+      const adminChatId = process.env.TELEGRAM_CHAT_ID;
+      const adminUserId = process.env.TELEGRAM_ADMIN_USER_ID;
+      const authorized = !!callbackChatId &&
+        !!adminChatId &&
+        String(callbackChatId) === String(adminChatId) &&
+        callback.from?.is_bot !== true &&
+        (!adminUserId || String(callback.from?.id) === adminUserId);
+
+      if (!authorized || !callbackChatId) {
+        await answerCallbackQuery(callback.id, "Geen toegang.");
+        return NextResponse.json({ ok: true });
+      }
+
+      if (callback.data === "application_form:open" || callback.data === "application_form:closed") {
+        const isOpen = callback.data === "application_form:open";
+        await setApplicationFormOpen(isOpen);
+        await answerCallbackQuery(callback.id, isOpen ? "Aanvraagformulier geopend." : "Aanvraagformulier gesloten.");
+        await sendTelegram(
+          callbackChatId,
+          isOpen
+            ? "🟢 Het aanvraagformulier staat nu OPEN. De website wordt automatisch bijgewerkt."
+            : "🔴 Het aanvraagformulier staat nu GESLOTEN. De website wordt automatisch bijgewerkt.",
+        );
+      } else {
+        await answerCallbackQuery(callback.id, "Onbekende keuze.");
+      }
+      return NextResponse.json({ ok: true });
+    }
+
     const message = update.message;
     const chatId = message?.chat?.id;
     errorChatId = chatId;
@@ -74,6 +132,18 @@ export async function POST(request: Request) {
       message.from?.is_bot === true ||
       (adminUserId && String(message.from?.id) !== adminUserId)
     ) return NextResponse.json({ ok: true });
+
+    if (text === "/aanvraagform" || text.startsWith("/aanvraagform@")) {
+      await sendTelegram(chatId, "📝 Wat is de status van het aanvraagformulier?", {
+        reply_markup: {
+          inline_keyboard: [[
+            { text: "🟢 Open", callback_data: "application_form:open" },
+            { text: "🔴 Gesloten", callback_data: "application_form:closed" },
+          ]],
+        },
+      });
+      return NextResponse.json({ ok: true });
+    }
 
     if (text === "/nieuwsbrief" || text.startsWith("/nieuwsbrief@")) {
       await sendTelegram(chatId, "📰 We maken een nieuwe Studio OS nieuwsbrief.\n\nBegin met de titel:", {
@@ -128,7 +198,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ ok: true });
   } catch (error) {
-    console.error("Studio OS Telegram nieuwsbrief webhook:", error);
+    console.error("Studio OS Telegram webhook:", error);
     const errorMessage = error instanceof Error ? error.message : "Onbekende fout.";
     if (errorChatId) {
       try {
