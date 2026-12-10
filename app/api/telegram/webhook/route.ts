@@ -95,7 +95,7 @@ export async function POST(request: Request) {
         !!adminChatId &&
         String(callbackChatId) === String(adminChatId) &&
         callback.from?.is_bot !== true &&
-        (!adminUserId || String(callback.from?.id) === adminUserId);
+        !!adminUserId && String(callback.from?.id) === adminUserId;
 
       if (!authorized || !callbackChatId) {
         await answerCallbackQuery(callback.id, "Geen toegang.");
@@ -134,6 +134,14 @@ export async function POST(request: Request) {
     ) return NextResponse.json({ ok: true });
 
     if (text === "/aanvraagform" || text.startsWith("/aanvraagform@")) {
+      if (!adminUserId) {
+        await sendTelegram(chatId, "⚠️ Stel eerst TELEGRAM_ADMIN_USER_ID in bij Firebase App Hosting om het aanvraagformulier veilig te kunnen beheren.");
+        return NextResponse.json({ ok: true });
+      }
+      if (String(message.from?.id) !== adminUserId) {
+        await sendTelegram(chatId, "⛔ Alleen de ingestelde beheerder mag het aanvraagformulier openen of sluiten.");
+        return NextResponse.json({ ok: true });
+      }
       await sendTelegram(chatId, "📝 Wat is de status van het aanvraagformulier?", {
         reply_markup: {
           inline_keyboard: [[
