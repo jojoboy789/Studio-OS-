@@ -54,7 +54,7 @@ async function sendNewsletter(title: string, content: string) {
 export async function POST(request: Request) {
   let errorChatId: number | undefined;
   const secret = process.env.TELEGRAM_WEBHOOK_SECRET;
-  if (secret && request.headers.get("x-telegram-bot-api-secret-token") !== secret) {
+  if (!secret || request.headers.get("x-telegram-bot-api-secret-token") !== secret) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -67,7 +67,7 @@ export async function POST(request: Request) {
     if (!message || !chatId || !text) return NextResponse.json({ ok: true });
 
     const adminChatId = process.env.TELEGRAM_CHAT_ID;
-    if (!adminChatId || String(chatId) !== String(adminChatId)) return NextResponse.json({ ok: true });
+    if (!adminChatId || String(chatId) !== String(adminChatId) || message.from?.id !== chatId) return NextResponse.json({ ok: true });
 
     if (text === "/nieuwsbrief" || text.startsWith("/nieuwsbrief@")) {
       await sendTelegram(chatId, "📰 We maken een nieuwe Studio OS nieuwsbrief.\n\nBegin met de titel:", {
