@@ -1,7 +1,18 @@
 import {NextResponse} from "next/server";
+import {isApplicationFormOpen} from "@/src/lib/firebase-admin";
+
+export const runtime = "nodejs";
 const clean=(x:unknown,n=500)=>typeof x==="string"?x.trim().slice(0,n):"";
 export async function POST(req:Request){
  try{
+ let applicationOpen = true;
+ try {
+  applicationOpen = await isApplicationFormOpen();
+ } catch (statusError) {
+  console.error("Studio OS aanvraagstatus kon niet worden gecontroleerd:", statusError);
+  return NextResponse.json({error:"De aanvraagmodule is tijdelijk niet beschikbaar. Probeer later opnieuw."},{status:503});
+ }
+ if (!applicationOpen) return NextResponse.json({error:"Het aanvraagformulier is momenteel gesloten."},{status:403});
  const b=await req.json().catch(()=>null) as Record<string,unknown>|null;if(!b)return NextResponse.json({error:"Ongeldige aanvraag."},{status:400});
  const privacyAcknowledged=b.privacyAcknowledged===true;const salon=clean(b.salon),enterpriseDigits=clean(b.enterpriseNumber,40).replace(/\D/g,""),contact=clean(b.contact),email=clean(b.email,180),phone=clean(b.phone,60),street=clean(b.street),number=clean(b.number,20),postal=clean(b.postal,20),city=clean(b.city,100),software=clean(b.software,10),softwareName=clean(b.softwareName,120),plan=clean(b.plan,40),team=clean(b.team,40),website=clean(b.website,100),notes=clean(b.notes,1500);
  const enterpriseValid=!enterpriseDigits||(enterpriseDigits.length===10&&Number(enterpriseDigits.slice(8))===97-(Number(enterpriseDigits.slice(0,8))%97));
