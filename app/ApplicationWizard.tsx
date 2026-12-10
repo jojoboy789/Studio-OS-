@@ -1,11 +1,21 @@
 "use client";
-import {useState} from "react";
+import {useEffect,useState} from "react";
+import {doc,onSnapshot} from "firebase/firestore";
+import {getStudioFirestore} from "@/src/lib/firebase-client";
 import {ArrowLeft,ArrowRight,CheckCircle2,Loader2,Send,Sparkles} from "lucide-react";
 type Form={privacyAcknowledged:boolean;salon:string;enterpriseNumber:string;contact:string;email:string;phone:string;street:string;number:string;postal:string;city:string;software:string;softwareName:string;plan:string;team:string;website:string;notes:string};
 const initial:Form={privacyAcknowledged:false,salon:"",enterpriseNumber:"",contact:"",email:"",phone:"",street:"",number:"",postal:"",city:"",software:"",softwareName:"",plan:"",team:"",website:"",notes:""};
 const titles=["Over je salon","Waar zit je salon?","Huidige software","Kies je richting","Nog enkele details","Controleer je aanvraag"];
 export default function ApplicationWizard(){
  const [v,setV]=useState<Form>(initial),[step,S]=useState(0),[busy,B]=useState(false),[sent,T]=useState(false),[error,E]=useState("");
+ const [isOpen,setIsOpen]=useState(true);
+ useEffect(()=>{
+  const db=getStudioFirestore();
+  if(!db)return;
+  return onSnapshot(doc(db,"siteSettings","applicationForm"),snapshot=>{
+   setIsOpen(snapshot.exists()?snapshot.data().isOpen!==false:true);
+  },err=>console.error("Studio OS aanvraagstatus kon niet live worden geladen:",err));
+ },[]);
  const set=(k:keyof Form,x:string)=>setV(p=>({...p,[k]:x}));
  const enterpriseDigits=v.enterpriseNumber.replace(/\D/g,"");
  const enterpriseValid=!enterpriseDigits||(enterpriseDigits.length===10&&Number(enterpriseDigits.slice(8))===97-(Number(enterpriseDigits.slice(0,8))%97));
@@ -13,6 +23,7 @@ export default function ApplicationWizard(){
  const send=async()=>{B(true);E("");try{const r=await fetch("/api/application",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(v)});const d=await r.json();if(!r.ok||!d.success)throw new Error(d.error||"Verzenden mislukt.");T(true);}catch(e){E(e instanceof Error?e.message:"Er ging iets mis.");}finally{B(false);}};
  type StringField={ [K in keyof Form]: Form[K] extends string ? K : never }[keyof Form];
  const field=(label:string,k:StringField,placeholder:string,type="text")=><label className="application-field"><span>{label}</span><input type={type} value={v[k]} placeholder={placeholder} onChange={e=>set(k,e.target.value)}/></label>;
+ if(!isOpen)return <section className="application-section" id="aanvraag"><div className="application-shell application-success"><h2>Het aanvraag form is momenteel gesloten.</h2><p>Schrijf je in voor de nieuwsbrief om op de hoogte gesteld te worden.</p></div></section>;
  if(sent)return <section className="application-section" id="aanvraag"><div className="application-shell application-success"><CheckCircle2 size={42}/><h2>Bedankt voor je aanvraag!</h2><p>We hebben je aanvraag ontvangen en nemen binnen ongeveer 24 uur contact met je op.</p></div></section>;
  return <section className="application-section" id="aanvraag"><div className="application-shell"><header className="application-heading"><span className="eyebrow"><Sparkles size={14}/> STUDIO OS AANVRAAG</span><h2>Jouw salon, <em>een slimme start.</em></h2><p>Beantwoord zes korte stappen. Dan bekijken we samen wat bij je salon past.</p></header><div className="application-progress"><div><span>Stap {step+1} van 6</span><span>{Math.round((step+1)/6*100)}%</span></div><i><b style={{width:`${(step+1)/6*100}%`}}/></i></div><div className="application-card"><div className="application-card-title"><strong>0{step+1}</strong><div><h3>{titles[step]}</h3><p>{["Met wie mogen we contact opnemen?","Waar mogen we langskomen voor de persoonlijke opstart?","We horen graag welk systeem je nu gebruikt.","Welk abonnement spreekt je aan?","Zo krijgen we een beter beeld van je salon.","Kijk alles even na voor je verzendt."][step]}</p></div></div>
  {step===0&&<div className="application-fields">{field("Naam van je salon","salon","Naam salon")}<label className="application-field"><span>Ondernemingsnummer (optioneel)</span><input type="text" inputMode="numeric" autoComplete="off" value={v.enterpriseNumber} placeholder="0xxx.xxx.xxx" onChange={e=>set("enterpriseNumber",e.target.value)}/>{v.enterpriseNumber&&!enterpriseValid&&<small>Vul een geldig Belgisch ondernemingsnummer van 10 cijfers in.</small>}</label>{field("Jouw naam","contact","Voor- en achternaam")}{field("E-mailadres","email","naam@salon.be","email")}{field("Telefoonnummer","phone","+32 ...","tel")}</div>}
