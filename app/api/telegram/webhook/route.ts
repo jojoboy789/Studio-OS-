@@ -40,7 +40,7 @@ async function sendNewsletter(title: string, content: string) {
       segment_id: segmentId,
       from,
       subject: title,
-      html: `<div style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;padding:32px 20px;color:#202820"><p style="font-size:12px;font-weight:bold;letter-spacing:2px;color:#718b50">STUDIO OS</p><h1 style="font-size:28px;line-height:1.2">${htmlEscape(title)}</h1>${html}<hr style="border:0;border-top:1px solid #e5e9df;margin:30px 0"/><p style="font-size:12px;color:#788174">Je ontvangt deze e-mail omdat je je hebt ingeschreven voor updates van Studio OS.<br/>Uitschrijven kan via de link onderaan deze e-mail: {{{RESEND_UNSUBSCRIBE_URL}}}</p></div>`,
+      html: `<div style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;padding:32px 20px;color:#202820"><p style="font-size:12px;font-weight:bold;letter-spacing:2px;color:#718b50">STUDIO OS</p><h1 style="font-size:28px;line-height:1.2">${htmlEscape(title)}</h1>${html}<hr style="border:0;border-top:1px solid #e5e9df;margin:30px 0"/><div style="margin-top:32px;padding-top:22px;border-top:1px solid #e5e9df;text-align:center"><p style="font-size:12px;line-height:1.6;color:#788174;margin:0 0 16px">Je ontvangt deze e-mail omdat je je hebt ingeschreven voor updates van Studio OS.</p><a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="display:inline-block;background:#202820;color:#ffffff;text-decoration:none;font-size:13px;font-weight:bold;padding:12px 22px;border-radius:999px">Uitschrijven</a><p style="font-size:11px;line-height:1.5;color:#9aa294;margin:16px 0 0">Je kunt je op elk moment uitschrijven. Je ontvangt daarna geen volgende Studio OS-nieuwsbrieven meer.</p></div></div>`,
       send: true,
     }),
     cache: "no-store",
