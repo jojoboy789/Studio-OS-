@@ -7,7 +7,9 @@ const titles=["Over je salon","Waar zit je salon?","Huidige software","Kies je r
 export default function ApplicationWizard(){
  const [v,setV]=useState<Form>(initial),[step,S]=useState(0),[busy,B]=useState(false),[sent,T]=useState(false),[error,E]=useState("");
  const set=(k:keyof Form,x:string)=>setV(p=>({...p,[k]:x}));
- const valid=[!!(v.salon&&v.contact&&/^\S+@\S+\.\S+$/.test(v.email)&&v.phone),!!(v.street&&v.number&&v.postal&&v.city),!!(v.software&&(v.software==="Nee"||v.softwareName)),!!v.plan,!!(v.team&&v.website),v.privacyAcknowledged][step];
+ const enterpriseDigits=v.enterpriseNumber.replace(/\D/g,"");
+ const enterpriseValid=!enterpriseDigits||(enterpriseDigits.length===10&&Number(enterpriseDigits.slice(8))===97-(Number(enterpriseDigits.slice(0,8))%97));
+ const valid=[!!(v.salon&&v.contact&&/^\S+@\S+\.\S+$/.test(v.email)&&v.phone)&&enterpriseValid,!!(v.street&&v.number&&v.postal&&v.city),!!(v.software&&(v.software==="Nee"||v.softwareName)),!!v.plan,!!(v.team&&v.website),v.privacyAcknowledged][step];
  const send=async()=>{B(true);E("");try{const r=await fetch("/api/application",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(v)});const d=await r.json();if(!r.ok||!d.success)throw new Error(d.error||"Verzenden mislukt.");T(true);}catch(e){E(e instanceof Error?e.message:"Er ging iets mis.");}finally{B(false);}};
  type StringField={ [K in keyof Form]: Form[K] extends string ? K : never }[keyof Form];
  const field=(label:string,k:StringField,placeholder:string,type="text")=><label className="application-field"><span>{label}</span><input type={type} value={v[k]} placeholder={placeholder} onChange={e=>set(k,e.target.value)}/></label>;
