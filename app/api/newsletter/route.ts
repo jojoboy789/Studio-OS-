@@ -4,6 +4,28 @@ const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (char) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
 }[char] ?? char));
 
+async function notifyTelegramNewSubscriber(email: string) {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.TELEGRAM_CHAT_ID;
+  if (!token || !chatId) {
+    console.warn("Telegram signup notification skipped: Telegram configuration is missing.");
+    return;
+  }
+
+  const response = await fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      chat_id: chatId,
+      text: "🎉 Nieuwe nieuwsbriefinschrijver!\n\nE-mailadres: " + email + "\nStatus: succesvol toegevoegd aan de Studio OS nieuwsbrief.\nTijdstip: " + new Date().toLocaleString("nl-BE", { timeZone: "Europe/Brussels" }),
+      disable_web_page_preview: true,
+    }),
+    cache: "no-store",
+    signal: AbortSignal.timeout(10000),
+  });
+  const result = await response.json().catch(() => null) as { ok?: boolean; description?: string } | null;
+  if (!response.ok || result?.ok !== true) throw new Error(result?.description || "Telegram notificatie kon niet worden verstuurd.");
+}
 export async function POST(request: Request) {
   try {
     const body = await request.json().catch(() => null) as { email?: unknown; consent?: unknown } | null;
@@ -34,12 +56,14 @@ export async function POST(request: Request) {
       signal: AbortSignal.timeout(12000),
     });
     const contactResult = await contactResponse.json().catch(() => ({})) as { message?: string };
+    let isNewSubscriber = contactResponse.ok;
     if (!contactResponse.ok) {
       const duplicate = contactResponse.status === 409 || /already exists|already been taken|duplicate/i.test(contactResult.message || "");
       if (!duplicate) {
         console.error("Resend contact creation failed:", contactResult);
         return NextResponse.json({ error: "Je inschrijving kon niet worden opgeslagen. Probeer het opnieuw." }, { status: 502 });
       }
+      isNewSubscriber = false;
       const addToSegment = await fetch(`https://api.resend.com/contacts/${encodeURIComponent(email)}/segments/${segmentId}`, {
         method: "POST",
         headers,
@@ -70,6 +94,15 @@ export async function POST(request: Request) {
     if (!emailResponse.ok) {
       console.error("Resend confirmation email failed:", emailResult);
       return NextResponse.json({ error: "Je inschrijving is opgeslagen, maar de bevestigingsmail kon niet worden verstuurd. Neem contact met ons op." }, { status: 502 });
+    }
+
+    if (isNewSubscriber) {
+      try {
+        await notifyTelegramNewSubscriber(email);
+      } catch (telegramError) {
+        // Telegram is secondary: a notification failure must not undo a successful signup.
+        console.error("New newsletter subscriber Telegram notification failed:", telegramError);
+      }
     }
 
     return NextResponse.json({ success: true });
