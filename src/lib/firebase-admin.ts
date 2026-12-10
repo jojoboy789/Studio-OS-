@@ -85,7 +85,7 @@ async function getAccessToken() {
 }
 
 function documentUrl() {
-  const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || getServiceAccount().project_id;
+  const projectId = process.env.FIREBASE_PROJECT_ID || getServiceAccount().project_id;
   return `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/siteSettings/applicationForm`;
 }
 
