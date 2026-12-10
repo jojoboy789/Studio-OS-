@@ -6,7 +6,7 @@ export async function GET(request: Request) {
   const email = (url.searchParams.get("email") || "").trim().toLowerCase();
   const signature = url.searchParams.get("signature") || "";
   const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey || !/^\\S+@\\S+\\.\\S+$/.test(email) || !/^[a-f0-9]{64}$/i.test(signature)) {
+  if (!apiKey || !/^\S+@\S+\.\S+$/.test(email) || !/^[a-f0-9]{64}$/i.test(signature)) {
     return new NextResponse("Deze afmeldlink is ongeldig of verlopen.", { status: 400 });
   }
   const expected = createHmac("sha256", apiKey).update(email).digest();
@@ -29,7 +29,7 @@ export async function POST(request: Request) {
     const apiKey = process.env.RESEND_API_KEY;
 
     if (!apiKey) return new NextResponse("Uitschrijven is tijdelijk niet beschikbaar.", { status: 503 });
-    if (!/^\\S+@\\S+\\.\\S+$/.test(email) || !/^[a-f0-9]{64}$/i.test(signature)) {
+    if (!/^\S+@\S+\.\S+$/.test(email) || !/^[a-f0-9]{64}$/i.test(signature)) {
       return new NextResponse("Deze afmeldlink is ongeldig of verlopen.", { status: 400 });
     }
     const expected = createHmac("sha256", apiKey).update(email).digest();
