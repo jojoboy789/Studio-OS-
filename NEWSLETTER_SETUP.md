@@ -15,7 +15,8 @@ Keep the existing values configured in the hosting environment:
 Add these values:
 
 - `RESEND_SEGMENT_ID`: create a Resend segment named **Studio OS nieuwsbrief** and copy its ID.
-- `TELEGRAM_WEBHOOK_SECRET`: a long random secret (letters, numbers and underscores; Telegram accepts 1–256 characters).\n- `RESEND_WEBHOOK_SECRET`: the signing secret (`whsec_...`) shown in Resend after creating the webhook described below.
+- `TELEGRAM_WEBHOOK_SECRET`: a long random secret (letters, numbers and underscores; Telegram accepts 1–256 characters).
+- `RESEND_WEBHOOK_SECRET`: the signing secret (`whsec_...`) shown in Resend after creating the webhook described below.
 
 The sender address/domain must be verified in Resend before emails can be delivered.
 
