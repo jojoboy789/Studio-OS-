@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 type Consent = { necessary: true; analytics: boolean; updatedAt: string };
 declare global { interface Window { gtag?: (...args: unknown[]) => void; dataLayer?: unknown[] } }
 const KEY = "studio-os-cookie-consent-v1";
-const GA_ID = "G-F9QMN35TL4";
+const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 function readConsent(): Consent | null {
   try {
     const raw = localStorage.getItem(KEY);
@@ -46,7 +46,7 @@ export default function CookieConsent() {
   useEffect(() => { const saved=readConsent(); setConsent(saved); setAnalytics(saved?.analytics??false); setReady(true); }, []);
   useEffect(() => { const openSettings=()=>{setAnalytics(readConsent()?.analytics??false);setOpen(true);}; window.addEventListener("studio-os-open-cookie-settings",openSettings); return ()=>window.removeEventListener("studio-os-open-cookie-settings",openSettings); }, []);
   useEffect(() => {
-    if (!ready || !consent?.analytics) return;
+    if (!ready || !consent?.analytics || !GA_ID) return;
     if (!document.getElementById("studio-os-google-analytics")) {
       window.dataLayer=window.dataLayer||[];
       window.gtag=window.gtag||function(){window.dataLayer?.push(arguments);};
@@ -63,7 +63,7 @@ export default function CookieConsent() {
     const next:Consent={necessary:true,analytics:allow,updatedAt:new Date().toISOString()};
     try { localStorage.setItem(KEY,JSON.stringify(next)); } catch {}
     setConsent(next); setAnalytics(allow); setOpen(false);
-    if(!allow) {
+    if(!allow && GA_ID) {
       (window as Window & Record<string, unknown>)[`ga-disable-${GA_ID}`]=true;
       window.gtag?.("consent","update",{analytics_storage:"denied"});
       removeAnalyticsCookies();
