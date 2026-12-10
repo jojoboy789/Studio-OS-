@@ -39,3 +39,36 @@ export async function GET(request: Request) {
     { headers: { "Content-Type": "text/html; charset=utf-8" } },
   );
 }
+
+
+export async function POST(request: Request) {
+  try {
+    const body = await request.json().catch(() => null) as { email?: unknown; confirm?: unknown } | null;
+    const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
+    const apiKey = process.env.RESEND_API_KEY;
+
+    if (!apiKey) return NextResponse.json({ error: "Uitschrijven is tijdelijk niet beschikbaar." }, { status: 503 });
+    if (!/^\\S+@\\S+\\.\\S+$/.test(email) || body?.confirm !== true) {
+      return NextResponse.json({ error: "Vul een geldig e-mailadres in en bevestig je uitschrijving." }, { status: 400 });
+    }
+
+    const response = await fetch(`https://api.resend.com/contacts/${encodeURIComponent(email)}`, {
+      method: "PATCH",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ unsubscribed: true }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(12000),
+    });
+
+    if (!response.ok) {
+      const details = await response.json().catch(() => ({}));
+      console.error("Newsletter popup unsubscribe failed:", details);
+      return NextResponse.json({ error: "Dit e-mailadres kon niet worden uitgeschreven. Controleer het adres of neem contact met ons op." }, { status: 502 });
+    }
+
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    console.error("Newsletter popup unsubscribe failed:", error);
+    return NextResponse.json({ error: "Er ging iets mis. Probeer het later opnieuw." }, { status: 500 });
+  }
+}
