@@ -70,7 +70,7 @@ export default function NewsletterPopup() {
             <form onSubmit={submit} className="newsletter-form">
               <label htmlFor="newsletter-email">Jouw e-mailadres</label>
               <div className="newsletter-input-wrap"><Mail size={17}/><input id="newsletter-email" type="email" autoComplete="email" placeholder="jij@jouwsalon.be" value={email} onChange={(event) => setEmail(event.target.value)} required/></div>
-              <label className="newsletter-consent"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} required/><span>Ik geef toestemming om updates en nieuwsbrieven van Studio OS via e-mail te ontvangen.</span></label>
+              <label className="newsletter-consent"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} required/><span>Ik geef toestemming om updates en nieuwsbrieven van Studio OS via e-mail te ontvangen. Lees hoe we met je gegevens omgaan in ons <a href="/privacybeleid" target="_blank" rel="noreferrer">privacybeleid</a>.</span></label>
               {message && <p className="newsletter-message" role="alert">{message}</p>}
               <button className="newsletter-submit" type="submit" disabled={!consent || status === "loading"}>{status === "loading" ? "Even geduld..." : "Schrijf me in"} <span>→</span></button>
             </form>
