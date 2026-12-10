@@ -30,14 +30,14 @@ const htmlEscape = (value: string) => value.replace(/[&<>"']/g, (char) => ({
 async function sendNewsletter(title: string, content: string) {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.RESEND_FROM_EMAIL || "Hello@capturedcode.com";
-  const audienceId = process.env.RESEND_AUDIENCE_ID;
-  if (!apiKey || !audienceId) throw new Error("RESEND_API_KEY of RESEND_AUDIENCE_ID ontbreekt.");
+  const segmentId = process.env.RESEND_SEGMENT_ID;
+  if (!apiKey || !segmentId) throw new Error("RESEND_API_KEY of RESEND_SEGMENT_ID ontbreekt.");
   const html = content.split(/\r?\n/).map((line) => line.trim() ? `<p style="margin:0 0 16px;line-height:1.7">${htmlEscape(line)}</p>` : "").join("");
   const response = await fetch("https://api.resend.com/broadcasts", {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      audience_id: audienceId,
+      segment_id: segmentId,
       from,
       subject: title,
       html: `<div style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;padding:32px 20px;color:#202820"><p style="font-size:12px;font-weight:bold;letter-spacing:2px;color:#718b50">STUDIO OS</p><h1 style="font-size:28px;line-height:1.2">${htmlEscape(title)}</h1>${html}<hr style="border:0;border-top:1px solid #e5e9df;margin:30px 0"/><p style="font-size:12px;color:#788174">Je ontvangt deze e-mail omdat je je hebt ingeschreven voor updates van Studio OS.<br/>Uitschrijven kan via de link onderaan deze e-mail: {{{RESEND_UNSUBSCRIBE_URL}}}</p></div>`,
