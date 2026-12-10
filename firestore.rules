@@ -1,0 +1,16 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // De website mag alleen de openbare open/gesloten-status uitlezen.
+    // Wijzigingen gebeuren uitsluitend via de beveiligde server (Firebase Admin).
+    match /siteSettings/applicationForm {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
