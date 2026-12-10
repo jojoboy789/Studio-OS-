@@ -79,7 +79,7 @@ export async function POST(request: Request) {
 
     const safeEmail = escapeHtml(email);
     const unsubscribeSignature = createHmac("sha256", apiKey).update(email).digest("hex");
-    const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin).replace(/\\/$/, "");
+    const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin).replace(/\/$/, "");
     const unsubscribeUrl = `${siteUrl}/api/newsletter/unsubscribe?email=${encodeURIComponent(email)}&signature=${unsubscribeSignature}`;
     const emailResponse = await fetch("https://api.resend.com/emails", {
       method: "POST",
