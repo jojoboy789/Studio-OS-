@@ -1,3 +1,4 @@
+import { createHmac } from "node:crypto";
 import { NextResponse } from "next/server";
 
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (char) => ({
@@ -77,6 +78,9 @@ export async function POST(request: Request) {
     }
 
     const safeEmail = escapeHtml(email);
+    const unsubscribeSignature = createHmac("sha256", apiKey).update(email).digest("hex");
+    const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin).replace(/\\/$/, "");
+    const unsubscribeUrl = `${siteUrl}/api/newsletter/unsubscribe?email=${encodeURIComponent(email)}&signature=${unsubscribeSignature}`;
     const emailResponse = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers,
@@ -84,7 +88,7 @@ export async function POST(request: Request) {
         from,
         to: [email],
         subject: "Bedankt voor je inschrijving bij Studio OS",
-        html: `<div style="margin:0;padding:40px 16px;background:#f4f6f0;font-family:Arial,sans-serif;color:#202820"><div style="max-width:560px;margin:0 auto;padding:38px;background:#fff;border-radius:18px"><p style="color:#718b50;font-size:12px;font-weight:bold;letter-spacing:2px">STUDIO OS</p><h1 style="font-size:30px;line-height:1.2">Bedankt voor je inschrijving!</h1><p style="font-size:16px;line-height:1.7">Hoi,</p><p style="font-size:16px;line-height:1.7">Leuk dat je op de hoogte wilt blijven van Studio OS. We bouwen volop aan het platform en verwachten de komende maanden van start te kunnen gaan.</p><p style="font-size:16px;line-height:1.7">Zodra er nieuws is, hoor je als eerste van ons.</p><p style="font-size:14px;color:#71806c">Je schreef je in met ${safeEmail}.</p><p style="margin-top:30px;font-size:14px">Tot snel,<br/><strong>Team Studio OS</strong></p></div></div>`,
+        html: `<div style="margin:0;padding:40px 16px;background:#f4f6f0;font-family:Arial,sans-serif;color:#202820"><div style="max-width:560px;margin:0 auto;padding:38px;background:#fff;border-radius:18px"><p style="color:#718b50;font-size:12px;font-weight:bold;letter-spacing:2px">STUDIO OS</p><h1 style="font-size:30px;line-height:1.2">Bedankt voor je inschrijving!</h1><p style="font-size:16px;line-height:1.7">Hoi,</p><p style="font-size:16px;line-height:1.7">Leuk dat je op de hoogte wilt blijven van Studio OS. We bouwen volop aan het platform en verwachten de komende maanden van start te kunnen gaan.</p><p style="font-size:16px;line-height:1.7">Zodra er nieuws is, hoor je als eerste van ons.</p><p style="font-size:14px;color:#71806c">Je schreef je in met ${safeEmail}.</p><p style="margin-top:30px;font-size:14px">Tot snel,<br/><strong>Team Studio OS</strong></p><hr style="border:0;border-top:1px solid #e8ece4;margin:30px 0 18px"/><p style="font-size:12px;line-height:1.6;color:#71806c">Je ontvangt deze e-mail omdat je je hebt ingeschreven voor de Studio OS-nieuwsbrief. Wil je geen nieuwsbrieven meer ontvangen? <a href="${unsubscribeUrl}" style="color:#526d3e;text-decoration:underline;font-weight:bold">Schrijf je hier uit</a>.</p></div></div>`,
       }),
       cache: "no-store",
       signal: AbortSignal.timeout(12000),
