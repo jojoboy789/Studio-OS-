@@ -566,3 +566,32 @@
   object-fit:cover;
   object-position:center 35%;
 }
+
+
+/* Privacy and cookie consent */
+.cookie-banner{position:fixed;z-index:200;left:22px;right:22px;bottom:22px;display:flex;align-items:flex-end;justify-content:space-between;gap:28px;max-width:1120px;margin:auto;padding:23px 25px;border:1px solid #465363;border-radius:18px;background:#18222e;box-shadow:0 22px 70px rgba(0,0,0,.5);color:var(--text)}
+.cookie-banner-copy{max-width:650px}.cookie-kicker,.legal-eyebrow{display:inline-block;color:var(--lime);font-size:10px;font-weight:800;letter-spacing:.15em}
+.cookie-banner h2,.cookie-modal h2{margin:7px 0 7px;font-size:25px;letter-spacing:-.04em}
+.cookie-banner p,.cookie-modal p{margin:0 0 8px;color:#b1bdca;font-size:12px;line-height:1.7}
+.cookie-banner-copy>a,.cookie-policy-link{color:var(--lime);font-size:11px;text-decoration:underline;text-underline-offset:3px}
+.cookie-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;flex-shrink:0}
+.cookie-button{min-height:42px;padding:0 15px;border:1px solid #526071;border-radius:999px;font:700 11px system-ui,sans-serif;cursor:pointer}
+.cookie-primary{background:var(--lime);border-color:var(--lime);color:#182018}
+.cookie-secondary{background:transparent;color:var(--text)}
+.cookie-backdrop{position:fixed;z-index:210;inset:0;display:grid;place-items:center;padding:18px;background:rgba(4,8,13,.72);backdrop-filter:blur(8px)}
+.cookie-modal{width:min(100%,520px);padding:30px;border:1px solid #465363;border-radius:20px;background:#18222e;box-shadow:0 28px 90px rgba(0,0,0,.55);color:var(--text)}
+.cookie-choice-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 0;border-top:1px solid var(--line)}
+.cookie-choice-row strong,.cookie-choice-row small{display:block}.cookie-choice-row strong{font-size:13px}.cookie-choice-row small{max-width:350px;margin-top:4px;color:#aab5c3;font-size:11px;line-height:1.55}
+.cookie-always{white-space:nowrap;color:var(--lime);font-size:10px;font-weight:700}
+.cookie-toggle-row{cursor:pointer}.cookie-toggle-row input{width:19px;height:19px;flex:none;accent-color:var(--lime)}
+.cookie-modal-actions{margin-top:20px}.cookie-policy-link{display:inline-block;margin-top:18px}
+.cookie-settings-trigger{position:fixed;z-index:80;left:16px;bottom:14px;padding:8px 12px;border:1px solid #526071;border-radius:999px;background:#18222e;color:#dce5ed;font:650 10px system-ui,sans-serif;cursor:pointer;box-shadow:0 5px 18px #0004}
+.legal-page{min-height:100vh;padding:54px 24px 80px;background:linear-gradient(180deg,#121923,#10141b);color:var(--text)}
+.legal-container{width:min(820px,100%);margin:0 auto}.legal-back{display:inline-block;margin-bottom:36px;color:#bdc8d4;font-size:12px}
+.legal-eyebrow{display:block;margin-bottom:10px}.legal-container h1{margin:0 0 8px;font-size:clamp(38px,6vw,58px)}.legal-updated{margin-bottom:30px;color:#8795a5;font-size:12px}
+.legal-container h2{margin:34px 0 10px;font-size:22px;letter-spacing:-.035em}.legal-container h3{margin:22px 0 8px;font-size:16px}
+.legal-container p,.legal-container li{color:#bdc8d4;font-size:14px;line-height:1.85}.legal-container ul{padding-left:22px}.legal-container li{padding-left:4px;margin:6px 0}
+.legal-container a:not(.legal-back){color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+.legal-footer-links{display:flex;gap:22px;margin-top:45px;padding-top:22px;border-top:1px solid var(--line);font-size:12px}
+@media(max-width:760px){.cookie-banner{left:12px;right:12px;bottom:12px;display:block;padding:19px}.cookie-actions{justify-content:stretch;margin-top:15px}.cookie-button{flex:1;padding:0 10px}.cookie-banner h2{font-size:22px}.cookie-modal{padding:23px}.legal-page{padding:32px 20px 60px}}
+.application-privacy-ack{display:flex;align-items:flex-start;gap:10px;margin:18px 0;padding:13px;border:1px solid #465363;border-radius:10px;color:#aeb9c7;font-size:11px;line-height:1.6}.application-privacy-ack input{flex:none;margin-top:3px;accent-color:var(--lime)}.application-privacy-ack a{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
