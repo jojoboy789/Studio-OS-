@@ -50,7 +50,6 @@ export async function POST(request: Request) {
         email,
         segments: [{ id: segmentId }],
         unsubscribed: false,
-        properties: { source: "Studio OS website", consented_at: new Date().toISOString() },
       }),
       cache: "no-store",
       signal: AbortSignal.timeout(12000),
