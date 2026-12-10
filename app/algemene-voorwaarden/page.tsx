@@ -33,14 +33,14 @@ export default function AlgemeneVoorwaarden() {
           <li><strong>Professional:</strong> € 59 per maand, inclusief btw.</li>
           <li><strong>Premium:</strong> € 99 per maand, inclusief btw.</li>
         </ul>
-        <p>De huidige optionele add-ons zijn:</p>
+        <p>De huidige optionele add-ons zijn (alle prijzen inclusief btw):</p>
         <ul>
           <li>Extra 5 medewerkers: € 6,34 per maand.</li>
           <li>Extra 10 medewerkers: € 13,42 per maand.</li>
           <li>Extra 20 medewerkers: € 24,65 per maand.</li>
           <li>Eigen domeinnaam: € 4,53 per maand.</li>
         </ul>
-        <p>Add-ons worden alleen aangerekend wanneer de klant ze kiest. De toepasselijke prijs en btw-behandeling van een add-on worden vóór bestelling bevestigd. De tarieven op de website zijn de actuele tarieven; een individueel aanbod of bevestiging kan een andere overeengekomen prijs bevatten.</p>
+        <p>Add-ons worden alleen aangerekend wanneer de klant ze kiest. De hierboven vermelde add-onprijzen zijn inclusief btw. De tarieven op de website zijn de actuele tarieven; een individueel aanbod of bevestiging kan een andere overeengekomen prijs bevatten.</p>
         <p>Captured By Jonas Group kan toekomstige tarieven aanpassen. Een prijswijziging geldt niet stilzwijgend met terugwerkende kracht. De klant wordt vooraf geïnformeerd over een prijswijziging die zijn lopende abonnement beïnvloedt. De klant kan vóór de ingangsdatum opzeggen tegen het einde van de reeds betaalde abonnementsperiode. Dwingende wettelijke consumentenrechten blijven onverlet.</p>
 
         <h2>4. Bestelling, betaling en startdatum</h2>
