@@ -1,7 +1,5 @@
 "use client";
 import {useEffect,useState} from "react";
-import {doc,onSnapshot} from "firebase/firestore";
-import {getStudioFirestore} from "@/src/lib/firebase-client";
 import {ArrowLeft,ArrowRight,CheckCircle2,Loader2,Send,Sparkles} from "lucide-react";
 type Form={privacyAcknowledged:boolean;salon:string;enterpriseNumber:string;contact:string;email:string;phone:string;street:string;number:string;postal:string;city:string;software:string;softwareName:string;plan:string;team:string;website:string;notes:string};
 const initial:Form={privacyAcknowledged:false,salon:"",enterpriseNumber:"",contact:"",email:"",phone:"",street:"",number:"",postal:"",city:"",software:"",softwareName:"",plan:"",team:"",website:"",notes:""};
@@ -10,11 +8,18 @@ export default function ApplicationWizard(){
  const [v,setV]=useState<Form>(initial),[step,S]=useState(0),[busy,B]=useState(false),[sent,T]=useState(false),[error,E]=useState("");
  const [isOpen,setIsOpen]=useState(true);
  useEffect(()=>{
-  const db=getStudioFirestore();
-  if(!db)return;
-  return onSnapshot(doc(db,"siteSettings","applicationForm"),snapshot=>{
-   setIsOpen(snapshot.exists()?snapshot.data().isOpen!==false:true);
-  },err=>console.error("Studio OS aanvraagstatus kon niet live worden geladen:",err));
+  let active=true;
+  const checkStatus=async()=>{
+   try{
+    const response=await fetch("/api/application/status",{cache:"no-store"});
+    if(!response.ok)throw new Error("Status niet beschikbaar");
+    const result=await response.json();
+    if(active)setIsOpen(result.isOpen!==false);
+   }catch(error){console.error("Studio OS aanvraagstatus kon niet worden geladen:",error);}
+  };
+  void checkStatus();
+  const interval=window.setInterval(checkStatus,5000);
+  return ()=>{active=false;window.clearInterval(interval);};
  },[]);
  const set=(k:keyof Form,x:string)=>setV(p=>({...p,[k]:x}));
  const enterpriseDigits=v.enterpriseNumber.replace(/\D/g,"");
