@@ -1,13 +1,18 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { ArrowRight, CheckCircle2, Mail } from "lucide-react";
+import { ArrowRight, CheckCircle2, Mail, X } from "lucide-react";
 
 export default function FooterNewsletter() {
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
+  const [unsubscribeOpen, setUnsubscribeOpen] = useState(false);
+  const [unsubscribeEmail, setUnsubscribeEmail] = useState("");
+  const [unsubscribeConfirm, setUnsubscribeConfirm] = useState(false);
+  const [unsubscribeStatus, setUnsubscribeStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [unsubscribeMessage, setUnsubscribeMessage] = useState("");
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
