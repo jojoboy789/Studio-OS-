@@ -30,7 +30,7 @@ function removeAnalyticsCookies() {
     if (name === "_ga" || name.startsWith("_ga_")) {
       document.cookie = `${name}=; Max-Age=0; path=/; SameSite=Lax`;
       for (const domain of domains) {
-        if (domain && (window.location.hostname === domain.replace(/^\\./, "") || window.location.hostname.endsWith(domain))) {
+        if (domain && (window.location.hostname === domain.replace(/^\./, "") || window.location.hostname.endsWith(domain))) {
           document.cookie = `${name}=; Max-Age=0; path=/; domain=${domain}; SameSite=Lax`;
         }
       }
