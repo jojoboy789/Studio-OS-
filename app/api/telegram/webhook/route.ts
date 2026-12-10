@@ -51,7 +51,8 @@ async function sendNewsletter(title: string, content: string) {
   return result.id || "onbekend";
 }
 
-export async function POST(request: Request) {\n  let errorChatId: number | undefined;
+export async function POST(request: Request) {
+  let errorChatId: number | undefined;
   const secret = process.env.TELEGRAM_WEBHOOK_SECRET;
   if (secret && request.headers.get("x-telegram-bot-api-secret-token") !== secret) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -60,7 +61,8 @@ export async function POST(request: Request) {\n  let errorChatId: number | unde
   try {
     const update = await request.json() as { message?: TelegramMessage };
     const message = update.message;
-    const chatId = message?.chat?.id;\n    errorChatId = chatId;
+    const chatId = message?.chat?.id;
+    errorChatId = chatId;
     const text = message?.text?.trim() || "";
     if (!message || !chatId || !text) return NextResponse.json({ ok: true });
 
