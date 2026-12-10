@@ -1661,3 +1661,52 @@ main .salon-hours-empty { margin: 0; }
   main .salon-hours-card { padding: 21px 18px; }
   main .salon-hours-row, main .salon-timeoff-row { font-size: 11px; }
 }
+
+
+/* Instagram links for the House of Fades team. */
+main .footer-socials {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+main .footer-social-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 13px;
+  border: 1px solid color-mix(in srgb, var(--white) 22%, transparent);
+  background: color-mix(in srgb, var(--white) 5%, var(--black));
+  color: var(--white);
+  text-decoration: none;
+  transition: background .22s ease, color .22s ease, border-color .22s ease, transform .22s ease;
+}
+main .footer-social-button:hover {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--black);
+  transform: translateY(-2px);
+}
+main .footer-social-button > span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .3px;
+  white-space: nowrap;
+}
+main .footer-social-button small {
+  color: var(--yellow);
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+main .footer-social-button:hover small { color: var(--black); }
+main .footer-social-arrow { opacity: .65; transition: transform .22s ease; }
+main .footer-social-button:hover .footer-social-arrow { transform: translateX(3px); opacity: 1; }
+@media (max-width: 760px) {
+  main .footer-socials { width: 100%; }
+  main .footer-social-button { flex: 1 1 190px; justify-content: flex-start; }
+}
