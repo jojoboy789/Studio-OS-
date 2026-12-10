@@ -532,3 +532,29 @@
     font-weight:750;
   }
 }
+
+
+/* Founders section */
+.founders{background:linear-gradient(180deg,#121923 0%,#10141b 100%);border-top:1px solid rgba(255,255,255,.055)}
+.founders-heading{max-width:680px;margin:0 auto 38px;text-align:center}
+.founders-heading h2{font-size:clamp(34px,4vw,48px);margin:14px 0}
+.founders-heading h2 em{color:var(--lime);font-style:normal}
+.founders-heading p{max-width:580px;margin:0 auto;color:var(--muted);font-size:14px;line-height:1.8}
+.founders-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:900px;margin:0 auto}
+.founder-card{overflow:hidden;border:1px solid #303c4b;border-radius:20px;background:linear-gradient(145deg,#1d2633,#151b25);box-shadow:0 18px 48px rgba(0,0,0,.18)}
+.founder-portrait{height:210px;position:relative;display:grid;place-items:center;overflow:hidden}
+.founder-portrait-jonas{background:radial-gradient(circle at 50% 40%,rgba(197,243,107,.2),transparent 38%),linear-gradient(135deg,#263a36,#18232c)}
+.founder-portrait-nado{background:radial-gradient(circle at 50% 40%,rgba(140,229,210,.2),transparent 38%),linear-gradient(135deg,#263746,#1a202d)}
+.founder-monogram{width:104px;height:104px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(255,255,255,.055);color:#f7f9fc;font-size:48px;font-weight:750;letter-spacing:-.06em;box-shadow:0 12px 35px rgba(0,0,0,.2)}
+.founder-photo-note{position:absolute;right:16px;bottom:14px;padding:6px 9px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(12,18,24,.55);color:#d1d9e3;font-size:9px;font-weight:750;letter-spacing:.13em}
+.founder-details{padding:24px 26px 28px}
+.founder-role{color:var(--lime);font-size:9px;font-weight:800;letter-spacing:.15em}
+.founder-details h3{margin:8px 0 9px;font-size:25px;letter-spacing:-.04em}
+.founder-details p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+@media(max-width:620px){
+ .founders-grid{grid-template-columns:1fr;gap:14px}
+ .founders-heading{margin-bottom:26px;text-align:left}
+ .founders-heading p{margin:0}
+ .founder-portrait{height:190px}
+ .founder-details{padding:21px}
+}
