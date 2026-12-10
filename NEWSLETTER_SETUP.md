@@ -9,8 +9,8 @@ Keep the existing values configured in the hosting environment:
 - `TELEGRAM_BOT_TOKEN`
 - `TELEGRAM_CHAT_ID`
 - `TELEGRAM_ADMIN_USER_ID` (required for `/aanvraagform`; also restricts newsletter commands to your Telegram user ID, even inside the configured group)
-- `NEXT_PUBLIC_FIREBASE_API_KEY`, `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`, `NEXT_PUBLIC_FIREBASE_PROJECT_ID`, `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET`, `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID`, `NEXT_PUBLIC_FIREBASE_APP_ID`
-- `FIREBASE_SERVICE_ACCOUNT_KEY`: the complete Firebase service-account JSON as one environment-variable value. Keep this secret server-side and never commit it.
+- `FIREBASE_PROJECT_ID=planning-website-project`
+- `FIREBASE_SERVICE_ACCOUNT_KEY`: the complete Firebase service-account JSON as one environment-variable value. Keep this secret server-side and never commit it. The service account needs permission to read and write Firestore (for example, the **Cloud Datastore User** role).
 
 Add these values:
 
@@ -65,10 +65,12 @@ The newsletter footer contains a Resend-managed unsubscribe link. No separate Re
 
 ## Aanvraagformulier openen en sluiten
 
-1. Configureer de Firebase webconfiguratie en `FIREBASE_SERVICE_ACCOUNT_KEY` in Firebase App Hosting.
+1. Configureer `FIREBASE_PROJECT_ID` en `FIREBASE_SERVICE_ACCOUNT_KEY` in Firebase App Hosting. De service account moet Firestore mogen lezen en schrijven.
 2. Open **Firebase Console → Firestore Database → Rules** en publiceer de regels uit `firestore.rules` in deze repository. Die regels geven de website alleen leesrechten op de openbare status van het aanvraagformulier. Schrijven kan uitsluitend via de beveiligde server.
 3. Deploy de website nadat de environment variables en Firestore-regels zijn ingesteld.
 4. Stuur in de ingestelde Telegram-chat `/aanvraagform`.
-5. Kies **Open** of **Gesloten**. De keuze wordt opgeslagen in Firestore onder `siteSettings/applicationForm` en de website past het formulier automatisch aan via een live Firestore-listener. Een nieuwe deployment is niet nodig om de status later te wijzigen.
+5. Kies **Open** of **Gesloten**. De keuze wordt opgeslagen in Firestore onder `siteSettings/applicationForm`. De website controleert de status automatisch om de vijf seconden. Een nieuwe deployment is niet nodig om de status later te wijzigen.
 
 Als het document nog niet bestaat, wordt het aanvraagformulier standaard als geopend beschouwd. De eerste keuze in Telegram maakt het document automatisch aan.
+
+De Firestore-verbinding loopt server-side via de Google Firestore REST API. De website krijgt alleen de statuswaarde terug via `/api/application/status`; service-accountgegevens worden nooit naar de browser gestuurd.
