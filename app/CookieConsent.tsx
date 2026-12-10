@@ -27,18 +27,19 @@ export default function CookieConsent() {
       window.dataLayer=window.dataLayer||[];
       window.gtag=window.gtag||function(){window.dataLayer?.push(arguments);};
       window.gtag("js",new Date());
+      (window as Window & Record<string, unknown>)[`ga-disable-${GA_ID}`]=false;
       window.gtag("consent","update",{analytics_storage:"granted"});
       window.gtag("config",GA_ID,{send_page_view:false});
       const script=document.createElement("script"); script.id="studio-os-google-analytics"; script.async=true;
       script.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID; document.head.appendChild(script);
-    } else window.gtag?.("consent","update",{analytics_storage:"granted"});
+    } else { (window as Window & Record<string, unknown>)[`ga-disable-${GA_ID}`]=false; window.gtag?.("consent","update",{analytics_storage:"granted"}); }
   },[ready,consent?.analytics]);
   useEffect(() => { if(consent?.analytics && window.gtag) window.gtag("event","page_view",{page_path:pathname}); },[pathname,consent?.analytics]);
   function saveChoice(allow:boolean) {
     const next:Consent={necessary:true,analytics:allow,updatedAt:new Date().toISOString()};
     try { localStorage.setItem(KEY,JSON.stringify(next)); } catch {}
     setConsent(next); setAnalytics(allow); setOpen(false);
-    if(!allow && window.gtag) window.gtag("consent","update",{analytics_storage:"denied"});
+    if(!allow) { (window as Window & Record<string, unknown>)[`ga-disable-${GA_ID}`]=true; window.gtag?.("consent","update",{analytics_storage:"denied"}); }
   }
   if(!ready) return null;
   return <>
