@@ -70,7 +70,7 @@ export default function FooterNewsletter() {
   }
 
   return (
-    <div className="container footer-newsletter">
+    <div className="container footer-newsletter" id="nieuwsbrief">
       <div className="footer-newsletter-copy">
         <span className="eyebrow">STUDIO OS · NIEUWSBRIEF</span>
         <h2>Blijf op de hoogte<span>.</span></h2>
