@@ -115,9 +115,8 @@ export default function Home() {
           </div>
           <div className="founders-grid">
             <article className="founder-card">
-              <div className="founder-portrait founder-portrait-jonas" aria-label="Portretfoto van Jonas volgt">
-                <span className="founder-monogram">J</span>
-                <span className="founder-photo-note">FOTO VOLGT</span>
+              <div className="founder-portrait founder-portrait-jonas">
+                <img src="/Jonas.png" alt="Jonas, co-founder en webdeveloper van Studio OS" className="founder-photo" />
               </div>
               <div className="founder-details">
                 <span className="founder-role">CO-FOUNDER · TECHNOLOGIE</span>
@@ -126,9 +125,8 @@ export default function Home() {
               </div>
             </article>
             <article className="founder-card">
-              <div className="founder-portrait founder-portrait-nado" aria-label="Portretfoto van Nado volgt">
-                <span className="founder-monogram">N</span>
-                <span className="founder-photo-note">FOTO VOLGT</span>
+              <div className="founder-portrait founder-portrait-nado">
+                <img src="/Nado.png" alt="Nado, co-founder en verantwoordelijk voor salonrelaties bij Studio OS" className="founder-photo" />
               </div>
               <div className="founder-details">
                 <span className="founder-role">CO-FOUNDER · SALONRELATIES</span>
