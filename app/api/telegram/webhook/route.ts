@@ -5,7 +5,7 @@ export const runtime = "nodejs";
 type TelegramMessage = {
   text?: string;
   chat?: { id?: number };
-  from?: { id?: number };
+  from?: { id?: number; is_bot?: boolean };
   reply_to_message?: { text?: string };
 };
 
@@ -67,7 +67,13 @@ export async function POST(request: Request) {
     if (!message || !chatId || !text) return NextResponse.json({ ok: true });
 
     const adminChatId = process.env.TELEGRAM_CHAT_ID;
-    if (!adminChatId || String(chatId) !== String(adminChatId) || message.from?.id !== chatId) return NextResponse.json({ ok: true });
+    const adminUserId = process.env.TELEGRAM_ADMIN_USER_ID;
+    if (
+      !adminChatId ||
+      String(chatId) !== String(adminChatId) ||
+      message.from?.is_bot === true ||
+      (adminUserId && String(message.from?.id) !== adminUserId)
+    ) return NextResponse.json({ ok: true });
 
     if (text === "/nieuwsbrief" || text.startsWith("/nieuwsbrief@")) {
       await sendTelegram(chatId, "📰 We maken een nieuwe Studio OS nieuwsbrief.\n\nBegin met de titel:", {
