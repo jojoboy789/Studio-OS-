@@ -14,9 +14,9 @@ export async function POST(request: Request) {
 
     const apiKey = process.env.RESEND_API_KEY;
     const from = process.env.RESEND_FROM_EMAIL || "Hello@capturedcode.com";
-    const audienceId = process.env.RESEND_AUDIENCE_ID;
-    if (!apiKey || !audienceId) {
-      console.error("Newsletter configuration missing: RESEND_API_KEY or RESEND_AUDIENCE_ID");
+    const segmentId = process.env.RESEND_SEGMENT_ID;
+    if (!apiKey || !segmentId) {
+      console.error("Newsletter configuration missing: RESEND_API_KEY or RESEND_SEGMENT_ID");
       return NextResponse.json({ error: "Inschrijven is tijdelijk niet beschikbaar. Probeer het later opnieuw." }, { status: 503 });
     }
 
@@ -26,7 +26,7 @@ export async function POST(request: Request) {
       headers,
       body: JSON.stringify({
         email,
-        audience_id: audienceId,
+        segments: [{ id: segmentId }],
         unsubscribed: false,
         properties: { source: "Studio OS website", consented_at: new Date().toISOString() },
       }),
