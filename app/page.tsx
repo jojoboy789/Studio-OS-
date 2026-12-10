@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import FaqAccordion from "./FaqAccordion";
 import ApplicationWizard from "./ApplicationWizard";
+import NewsletterPopup from "./NewsletterPopup";
 import {
   ArrowRight, CalendarDays, ChartLine, Check, ChevronDown,
   Globe2, Package, Sparkles, Users, WalletCards,
@@ -99,6 +100,7 @@ export default function Home() {
       </section>
       <section className="templates section-pad" id="templates"><div className="container"><div className="templates-head"><div><span className="eyebrow">JOUW SALON, JOUW STIJL</span><h2>Een website die voelt<br/><em>als jouw salon.</em></h2><p>Ontdek de verschillende websiteontwerpen en kies de uitstraling die bij jouw salon past.</p></div></div><div className="template-grid">{templates.map(t=><button type="button" className="template-card template-card-button" key={t.id} onClick={() => router.push(`/template-preview/${t.id}`)} aria-label={`Bekijk voorbeeld van ${t.name}`}><div className="template-preview"><img src={t.image} alt={t.alt} className="template-preview-image" loading="lazy"/><span className="template-number">{t.number}</span><span className="template-view-hint">Bekijk voorbeeld <ArrowRight size={14}/></span></div><div className="template-info"><div><h3>{t.name}</h3><p>{t.type}</p></div><span className="template-arrow"><ArrowRight size={18}/></span></div></button>)}</div><div className="template-footnote"><span><Sparkles size={15}/> Meer templates volgen.</span><span>Alle ontwerpen zijn aanpasbaar aan jouw salon.</span></div></div></section>
       <section className="closing-cta" id="contact"><div className="container closing-inner"><div><span className="eyebrow">KLAAR VOOR DE VOLGENDE STAP?</span><h2>Geef je salon de ruimte<br/>om <em>te groeien.</em></h2><p>Ontdek hoe Studio OS jouw dagelijkse werking eenvoudiger maakt.</p></div><Button href="#aanvraag">Vraag Studio OS aan <ArrowRight size={16}/></Button><div className="cta-orb"/></div></section>
+      <NewsletterPopup/>
       <ApplicationWizard/>
       <section className="faq section-pad" id="faq"><div className="container faq-layout"><div><span className="eyebrow">GOEDE VRAAG</span><h2>Veelgestelde<br/><em>vragen.</em></h2><p>Een eerste kennismaking met Studio OS.</p></div><FaqAccordion/></div></section>
       <footer className="site-footer"><div className="container footer-main"><div><Brand/><p>Meer tijd voor je salon.<br/>Minder gedoe achter de schermen.</p></div><div className="footer-links"><a href="#platform">Platform</a><a href="#hoe-werkt-het">Hoe werkt het?</a><a href="#templates">Templates</a><a href="#abonnementen">Abonnementen</a><Link href="/faq">FAQ</Link></div><div className="footer-note">Contactgegevens en sociale links<br/>worden in een volgende stap toegevoegd.</div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} Studio OS. Alle rechten voorbehouden.</span><span>Met aandacht gemaakt voor salons.</span></div></footer>
