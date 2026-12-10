@@ -123,7 +123,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("Studio OS Telegram nieuwsbrief webhook:", error);
-    const message = error instanceof Error ? error.message : "Onbekende fout.";
-    return NextResponse.json({ ok: true, warning: message });
+    const errorMessage = error instanceof Error ? error.message : "Onbekende fout.";
+    if (errorChatId) {
+      try {
+        await sendTelegram(errorChatId, `❌ Er ging iets mis: ${errorMessage}`);
+      } catch (notifyError) {
+        console.error("Telegram foutmelding kon niet worden verzonden:", notifyError);
+      }
+    }
+    return NextResponse.json({ ok: true });
   }
 }
