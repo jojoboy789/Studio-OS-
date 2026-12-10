@@ -597,3 +597,12 @@
 .application-privacy-ack{display:flex;align-items:flex-start;gap:10px;margin:18px 0;padding:13px;border:1px solid #465363;border-radius:10px;color:#aeb9c7;font-size:11px;line-height:1.6}.application-privacy-ack input{flex:none;margin-top:3px;accent-color:var(--lime)}.application-privacy-ack a{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
 .footer-cookie-link{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .footer-cookie-link:hover{color:var(--lime)}
+
+
+/* Instagram buttons on the Studio OS founder cards. */
+.founder-instagram{display:inline-flex;align-items:center;gap:9px;margin-top:18px;padding:11px 13px;border:1px solid #3b4a58;border-radius:12px;background:rgba(255,255,255,.035);color:#f4f7fa;text-decoration:none;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.founder-instagram span{color:#aab7c5;font-size:11px;font-weight:650}
+.founder-instagram strong{font-size:11px;font-weight:800}
+.founder-instagram:hover{transform:translateY(-2px);border-color:var(--lime);background:rgba(194,255,96,.09)}
+.founder-instagram:hover span,.founder-instagram:hover svg{color:var(--lime)}
+.founder-instagram:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
