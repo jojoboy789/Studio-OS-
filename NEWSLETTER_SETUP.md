@@ -8,7 +8,7 @@ Keep the existing values configured in the hosting environment:
 - `RESEND_FROM_EMAIL=Hello@capturedcode.com`
 - `TELEGRAM_BOT_TOKEN`
 - `TELEGRAM_CHAT_ID`
-- `TELEGRAM_ADMIN_USER_ID` (strongly recommended: restrict both newsletter and aanvraagformulier commands to your Telegram user ID, even inside the configured group)
+- `TELEGRAM_ADMIN_USER_ID` (required for `/aanvraagform`; also restricts newsletter commands to your Telegram user ID, even inside the configured group)
 - `NEXT_PUBLIC_FIREBASE_API_KEY`, `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`, `NEXT_PUBLIC_FIREBASE_PROJECT_ID`, `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET`, `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID`, `NEXT_PUBLIC_FIREBASE_APP_ID`
 - `FIREBASE_SERVICE_ACCOUNT_KEY`: the complete Firebase service-account JSON as one environment-variable value. Keep this secret server-side and never commit it.
 
