@@ -451,16 +451,30 @@ export default function Home({
   </a>
 )}
 
-        {websiteData.business.instagram && (
+        <div className="footer-socials" aria-label="Instagram accounts">
           <a
-            href={websiteData.business.instagram}
+            href="https://www.instagram.com/captured_by_jonas?knvt=MWUyZXQzaWE2OG1heg=="
             target="_blank"
-            rel="noreferrer"
-            aria-label="Instagram"
+            rel="noopener noreferrer"
+            className="footer-social-button"
+            aria-label="Instagram van Jonas"
           >
-            <Camera size={17} />
+            <Camera size={16} />
+            <span><small>JONAS</small>@captured_by_jonas</span>
+            <ArrowRight size={14} className="footer-social-arrow" />
           </a>
-        )}
+          <a
+            href="https://www.instagram.com/houseoffades.berlare?hvrq=N25qOXNob29qMXI="
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer-social-button"
+            aria-label="Instagram van Nado"
+          >
+            <Camera size={16} />
+            <span><small>NADO</small>@houseoffades.berlare</span>
+            <ArrowRight size={14} className="footer-social-arrow" />
+          </a>
+        </div>
 
         <span>{t("footerBottomNote", "MADE FOR GOOD HAIR DAYS.")}</span>
       </div>
