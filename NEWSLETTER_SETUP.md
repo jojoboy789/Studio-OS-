@@ -8,6 +8,7 @@ Keep the existing values configured in the hosting environment:
 - `RESEND_FROM_EMAIL=Hello@capturedcode.com`
 - `TELEGRAM_BOT_TOKEN`
 - `TELEGRAM_CHAT_ID`
+- `TELEGRAM_ADMIN_USER_ID` (optional: restrict newsletter commands to one Telegram user ID, even inside the configured group)
 
 Add these values:
 
@@ -32,7 +33,7 @@ curl -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setWebhook" \
 
 Replace `YOUR-DOMAIN` with the actual public domain. Setting a webhook replaces any previously configured webhook for this Telegram bot, so verify that the bot is not already receiving updates at another endpoint before running this command.
 
-The endpoint accepts commands only from the chat configured in `TELEGRAM_CHAT_ID`. Test it by sending `/nieuwsbrief` in that same chat.
+The endpoint accepts commands only from the chat configured in `TELEGRAM_CHAT_ID` and ignores bot senders. In a group chat, any human member can use the newsletter commands unless `TELEGRAM_ADMIN_USER_ID` is configured with the authorized person's Telegram user ID. Test it by sending `/nieuwsbrief` in that same chat.
 
 ## Newsletter flow
 
