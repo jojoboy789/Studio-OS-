@@ -10,7 +10,7 @@ import FooterNewsletter from "./FooterNewsletter";
 import {
   ArrowRight, CalendarDays, ChartLine, Check, ChevronDown,
   Globe2, Package, Sparkles, Users, WalletCards,
-  Menu
+  Menu, Instagram
 } from "lucide-react";
 
 const features = [
@@ -122,6 +122,7 @@ export default function Home() {
                 <span className="founder-role">CO-FOUNDER · TECHNOLOGIE</span>
                 <h3>Jonas</h3>
                 <p>Webdeveloper en de technische kracht achter Studio OS. Bouwt aan een gebruiksvriendelijk platform dat de dagelijkse werking van salons eenvoudiger maakt.</p>
+                <a className="founder-instagram" href="https://www.instagram.com/captured_by_jonas?knvt=MWUyZXQzaWE2OG1heg==" target="_blank" rel="noopener noreferrer" aria-label="Volg Jonas op Instagram"><Instagram size={16}/><span>Volg op Instagram</span><strong>@captured_by_jonas</strong><ArrowRight size={14}/></a>
               </div>
             </article>
             <article className="founder-card">
@@ -132,6 +133,7 @@ export default function Home() {
                 <span className="founder-role">CO-FOUNDER · SALONRELATIES</span>
                 <h3>Nado</h3>
                 <p>Denkt mee over de visie en ontwikkeling van Studio OS en brengt het platform naar salons. Legt contact met salonhouders, luistert naar hun noden en helpt hen ontdekken wat Studio OS kan betekenen.</p>
+                <a className="founder-instagram" href="https://www.instagram.com/houseoffades.berlare?hvrq=N25qOXNob29qMXI=" target="_blank" rel="noopener noreferrer" aria-label="Volg Nado op Instagram"><Instagram size={16}/><span>Volg op Instagram</span><strong>@houseoffades.berlare</strong><ArrowRight size={14}/></a>
               </div>
             </article>
           </div>
