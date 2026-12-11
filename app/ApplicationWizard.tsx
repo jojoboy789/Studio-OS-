@@ -18,7 +18,17 @@ export default function ApplicationWizard(){
     if(!response.ok)throw new Error(data.details||data.error||`Pricing API HTTP ${response.status}`);
     return data;
    })
-   .then((data)=>{if(active&&Array.isArray(data.plans)){setAvailablePlans(data.plans.map((plan:{name?:unknown})=>typeof plan.name==="string"?plan.name:"").filter(Boolean));}})
+   .then((data: {plans?: unknown[]})=>{
+    if(active&&Array.isArray(data.plans)){
+     const names=data.plans
+      .map((plan)=> {
+       if(typeof plan!=="object"||plan===null||!("name" in plan))return "";
+       return typeof plan.name==="string"?plan.name:"";
+      })
+      .filter((name):name is string=>Boolean(name));
+     setAvailablePlans(names);
+    }
+   })
    .catch((error)=>console.error("Studio OS abonnementen konden niet worden geladen:",error));
   return ()=>{active=false;};
  },[]);
