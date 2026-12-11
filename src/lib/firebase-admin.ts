@@ -158,13 +158,13 @@ function decodeFirestoreValue(value?: FirestoreValue): unknown {
   return null;
 }
 
-function decodeFirestoreDocument(document: FirestoreDocument) {
+function decodeFirestoreDocument(document: FirestoreDocument): Record<string, unknown> {
   return Object.fromEntries(
     Object.entries(document.fields || {}).map(([key, value]) => [key, decodeFirestoreValue(value)]),
   );
 }
 
-async function listFirestoreCollection(collection: string) {
+async function listFirestoreCollection(collection: string): Promise<Array<Record<string, unknown>>> {
   const account = getServiceAccount();
   const projectId = process.env.FIREBASE_PROJECT_ID || account.project_id;
   const token = await getAccessToken();
