@@ -7,6 +7,7 @@ const titles=["Over je salon","Waar zit je salon?","Huidige software","Kies je r
 export default function ApplicationWizard(){
  const [v,setV]=useState<Form>(initial),[step,S]=useState(0),[busy,B]=useState(false),[sent,T]=useState(false),[error,E]=useState("");
  const [isOpen,setIsOpen]=useState(true);
+ const [availablePlans,setAvailablePlans]=useState<string[]>(["Starter","Professional","Premium"]);
  useEffect(()=>{
   let active=true;
   const checkStatus=async()=>{
@@ -19,6 +20,17 @@ export default function ApplicationWizard(){
   };
   void checkStatus();
   const interval=window.setInterval(checkStatus,5000);
+  const loadPlans=async()=>{
+   try{
+    const response=await fetch("/api/pricing",{cache:"no-store"});
+    if(!response.ok)throw new Error("Abonnementen niet beschikbaar");
+    const result=await response.json();
+    if(active&&Array.isArray(result.plans)){
+     setAvailablePlans(result.plans.map((plan:{name?:unknown})=>typeof plan.name==="string"?plan.name:"").filter(Boolean));
+    }
+   }catch(error){console.error("Studio OS abonnementen konden niet worden geladen:",error);}
+  };
+  void loadPlans();
   return ()=>{active=false;window.clearInterval(interval);};
  },[]);
  const set=(k:keyof Form,x:string)=>setV(p=>({...p,[k]:x}));
@@ -34,7 +46,7 @@ export default function ApplicationWizard(){
  {step===0&&<div className="application-fields">{field("Naam van je salon","salon","Naam salon")}<label className="application-field"><span>Ondernemingsnummer (optioneel)</span><input type="text" inputMode="numeric" autoComplete="off" value={v.enterpriseNumber} placeholder="0xxx.xxx.xxx" onChange={e=>set("enterpriseNumber",e.target.value)}/>{v.enterpriseNumber&&!enterpriseValid&&<small>Vul een geldig Belgisch ondernemingsnummer van 10 cijfers in.</small>}</label>{field("Jouw naam","contact","Voor- en achternaam")}{field("E-mailadres","email","naam@salon.be","email")}{field("Telefoonnummer","phone","+32 ...","tel")}</div>}
  {step===1&&<div className="application-fields">{field("Straat","street","Straatnaam")}{field("Huisnummer","number","Nr.")}{field("Postcode","postal","Postcode")}{field("Gemeente","city","Gemeente")}</div>}
  {step===2&&<div className="application-options"><button className={v.software==="Ja"?"selected":""} onClick={()=>set("software","Ja")}>Ja, ik gebruik momenteel salonsoftware</button><button className={v.software==="Nee"?"selected":""} onClick={()=>{set("software","Nee");set("softwareName","");}}>Nee, ik werk nog zonder software</button>{v.software==="Ja"&&field("Welke software gebruik je?","softwareName","Naam huidig programma")}</div>}
- {step===3&&<div className="application-options">{["Starter","Professional","Premium","Ik weet het nog niet"].map(x=><button key={x} className={v.plan===x?"selected":""} onClick={()=>set("plan",x)}>{x}</button>)}</div>}
+ {step===3&&<div className="application-options">{[...availablePlans,"Ik weet het nog niet"].map(x=><button key={x} className={v.plan===x?"selected":""} onClick={()=>set("plan",x)}>{x}</button>)}</div>}
  {step===4&&<div className="application-fields"><label className="application-field"><span>Hoeveel medewerkers?</span><select value={v.team} onChange={e=>set("team",e.target.value)}><option value="">Maak een keuze</option>{["Ik alleen","2 tot 5","6 tot 10","Meer dan 10"].map(x=><option key={x}>{x}</option>)}</select></label><label className="application-field"><span>Heb je interesse in een salonwebsite?</span><select value={v.website} onChange={e=>set("website",e.target.value)}><option value="">Maak een keuze</option>{["Ja, een nieuwe website","Ik heb al een website","Ik wil graag meer informatie","Nee, voorlopig niet"].map(x=><option key={x}>{x}</option>)}</select></label><label className="application-field full"><span>Extra informatie (optioneel)</span><textarea rows={4} value={v.notes} onChange={e=>set("notes",e.target.value)} placeholder="Wat wil je ons nog vertellen?"/></label></div>}
  {step===5&&<div className="application-review"><p><b>Salon & contact</b><br/>{v.salon}{v.enterpriseNumber&&<> · Ondernemingsnummer: {v.enterpriseNumber}</>} · {v.contact}<br/>{v.email} · {v.phone}</p><p><b>Adres</b><br/>{v.street} {v.number}, {v.postal} {v.city}</p><p><b>Huidige software</b><br/>{v.software==="Ja"?v.softwareName:"Geen"}</p><p><b>Voorkeur</b><br/>{v.plan} · {v.team}<br/>{v.website}</p>{v.notes&&<p><b>Extra informatie</b><br/>{v.notes}</p>}<label className="application-privacy-ack"><input type="checkbox" checked={v.privacyAcknowledged} onChange={e=>setV(p=>({...p,privacyAcknowledged:e.target.checked}))}/><span>Ik heb de <a href="/privacybeleid" target="_blank" rel="noreferrer">privacyverklaring</a> gelezen en begrijp hoe mijn aanvraaggegevens worden verwerkt.</span></label><p className="application-response-note">We streven ernaar je binnen ongeveer 24 uur te antwoorden.</p></div>}
  {error&&<p className="application-error">{error}</p>}<footer className="application-actions">{step>0?<button className="application-back" onClick={()=>S(s=>s-1)}><ArrowLeft size={16}/> Vorige</button>:<span/>}{step<5?<button className="application-next" disabled={!valid} onClick={()=>S(s=>s+1)}>Volgende <ArrowRight size={17}/></button>:<button className="application-next" disabled={busy} onClick={send}>{busy?<Loader2 size={17}/>:<Send size={16}/>} Aanvraag versturen</button>}</footer></div><p className="application-footnote">Je aanvraag is vrijblijvend. We nemen binnen ongeveer 24 uur contact met je op.</p></div></section>;
