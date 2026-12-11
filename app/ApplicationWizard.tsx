@@ -10,6 +10,20 @@ export default function ApplicationWizard(){
  const [availablePlans,setAvailablePlans]=useState<string[]>(["Starter","Professional","Premium"]);
  useEffect(()=>{
   let active=true;
+  const checkStatus=async()=>{
+   try{
+    const response=await fetch("/api/application/status",{cache:"no-store"});
+    if(!response.ok)throw new Error("Aanvraagstatus kon niet worden opgehaald.");
+    const data=await response.json() as {isOpen?:boolean};
+    if(active&&typeof data.isOpen==="boolean")setIsOpen(data.isOpen);
+   }catch(error){console.error("Studio OS aanvraagstatus kon niet worden geladen:",error);}
+  };
+  void checkStatus();
+  const interval=setInterval(()=>void checkStatus(),15000);
+  return ()=>{active=false;clearInterval(interval);};
+ },[]);
+ useEffect(()=>{
+  let active=true;
   fetch("/api/pricing",{cache:"no-store"})
    .then(async(response)=>{
     const raw=await response.text();
