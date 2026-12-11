@@ -8,6 +8,14 @@ export default function ApplicationWizard(){
  const [v,setV]=useState<Form>(initial),[step,S]=useState(0),[busy,B]=useState(false),[sent,T]=useState(false),[error,E]=useState("");
  const [isOpen,setIsOpen]=useState(true);
  const [availablePlans,setAvailablePlans]=useState<string[]>(["Starter","Professional","Premium"]);
+ useEffect(()=>{
+  let active=true;
+  fetch("/api/pricing",{cache:"no-store"})
+   .then(async(response)=>{if(!response.ok)throw new Error("Abonnementen niet beschikbaar");return response.json();})
+   .then((data)=>{if(active&&Array.isArray(data.plans)){setAvailablePlans(data.plans.map((plan:{name?:unknown})=>typeof plan.name==="string"?plan.name:"").filter(Boolean));}})
+   .catch((error)=>console.error("Studio OS abonnementen konden niet worden geladen:",error));
+  return ()=>{active=false;};
+ },[]);
  const set=(k:keyof Form,x:string)=>setV(p=>({...p,[k]:x}));
  const enterpriseDigits=v.enterpriseNumber.replace(/\D/g,"");
  const enterpriseValid=!enterpriseDigits||(enterpriseDigits.length===10&&Number(enterpriseDigits.slice(8))===97-(Number(enterpriseDigits.slice(0,8))%97));
