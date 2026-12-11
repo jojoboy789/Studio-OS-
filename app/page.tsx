@@ -43,11 +43,22 @@ function readableModule(value: string) {
     inventory: "Voorraadbeheer",
     invoices: "Facturatie",
   };
-  return labels[value] || value.replace(/[_-]+/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+  return labels[value] || value.replace(/[_-]+/g, " ").replace(/\\b\\w/g, (letter) => letter.toUpperCase());
+}
+
+type SubscriptionPlan = {id:string;name:string;description:string;price:number;billingPeriod:string;employees:number|string;modules:string[];sortOrder:number};
+type PricingAddon = {id:string;name:string;description:string;category:string;price:number;billingPeriod:string;sortOrder:number};
+type PricingResponse = {plans?:unknown;addons?:unknown;diagnosticId?:string;details?:string;error?:string};
+function isRecord(value: unknown): value is Record<string, unknown> { return typeof value === "object" && value !== null; }
+function isPlan(value: unknown): value is SubscriptionPlan {
+  return isRecord(value) && typeof value.id === "string" && typeof value.name === "string" && typeof value.description === "string" && typeof value.price === "number" && typeof value.billingPeriod === "string" && (typeof value.employees === "string" || typeof value.employees === "number") && Array.isArray(value.modules) && value.modules.every((module) => typeof module === "string") && typeof value.sortOrder === "number";
+}
+function isAddon(value: unknown): value is PricingAddon {
+  return isRecord(value) && typeof value.id === "string" && typeof value.name === "string" && typeof value.description === "string" && typeof value.category === "string" && typeof value.price === "number" && typeof value.billingPeriod === "string" && typeof value.sortOrder === "number";
 }
 
 function PricingCatalog() {
-  const [catalog, setCatalog] = useState<{plans: Array<{id:string;name:string;description:string;price:number;billingPeriod:string;employees:number|string;modules:string[];sortOrder:number}>;addons:Array<{id:string;name:string;description:string;category:string;price:number;billingPeriod:string;sortOrder:number}>} | null>(null);
+  const [catalog, setCatalog] = useState<{plans: SubscriptionPlan[]; addons: PricingAddon[]} | null>(null);
   const [error, setError] = useState(false);
 
   useEffect(() => {
@@ -55,9 +66,9 @@ function PricingCatalog() {
     fetch("/api/pricing", { cache: "no-store" })
       .then(async (response) => {
         const rawBody = await response.text();
-        let data: { plans?: unknown[]; addons?: unknown[]; diagnosticId?: string; details?: string; error?: string } = {};
+        let data: PricingResponse = {};
         try {
-          data = rawBody ? JSON.parse(rawBody) : {};
+          data = rawBody ? JSON.parse(rawBody) as PricingResponse : {};
         } catch {
           console.error("Studio OS pricing API gaf geen JSON terug:", {
             status: response.status,
@@ -79,8 +90,8 @@ function PricingCatalog() {
       .then((data) => {
         if (active) {
           setCatalog({
-            plans: Array.isArray(data.plans) ? data.plans : [],
-            addons: Array.isArray(data.addons) ? data.addons : [],
+            plans: Array.isArray(data.plans) ? data.plans.filter(isPlan) : [],
+            addons: Array.isArray(data.addons) ? data.addons.filter(isAddon) : [],
           });
           setError(false);
         }
