@@ -50,12 +50,7 @@ function PricingCatalog() {
   const [catalog, setCatalog] = useState<{plans: Array<{id:string;name:string;description:string;price:number;billingPeriod:string;employees:number|string;modules:string[];sortOrder:number}>;addons:Array<{id:string;name:string;description:string;category:string;price:number;billingPeriod:string;sortOrder:number}>} | null>(null);
   const [error, setError] = useState(false);
 
-  useState(() => {
-    // Catalog is fetched in the effect below; state remains local to this pricing section.
-    return null;
-  });
-
-  React.useEffect(() => {
+  useEffect(() => {
     let active = true;
     fetch("/api/pricing", { cache: "no-store" })
       .then(async (response) => {
