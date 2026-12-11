@@ -11,7 +11,13 @@ export default function ApplicationWizard(){
  useEffect(()=>{
   let active=true;
   fetch("/api/pricing",{cache:"no-store"})
-   .then(async(response)=>{if(!response.ok)throw new Error("Abonnementen niet beschikbaar");return response.json();})
+   .then(async(response)=>{
+    const raw=await response.text();
+    let data:{plans?:unknown[];error?:string;details?:string}={};
+    try{data=raw?JSON.parse(raw):{};}catch{throw new Error(`Pricing API gaf HTTP ${response.status} zonder JSON terug: ${raw.slice(0,200)}`);}
+    if(!response.ok)throw new Error(data.details||data.error||`Pricing API HTTP ${response.status}`);
+    return data;
+   })
    .then((data)=>{if(active&&Array.isArray(data.plans)){setAvailablePlans(data.plans.map((plan:{name?:unknown})=>typeof plan.name==="string"?plan.name:"").filter(Boolean));}})
    .catch((error)=>console.error("Studio OS abonnementen konden niet worden geladen:",error));
   return ()=>{active=false;};
