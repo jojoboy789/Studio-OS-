@@ -54,8 +54,16 @@ function PricingCatalog() {
     let active = true;
     fetch("/api/pricing", { cache: "no-store" })
       .then(async (response) => {
-        if (!response.ok) throw new Error("Prijscatalogus niet beschikbaar");
-        return response.json();
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          console.error("Studio OS prijscatalogus API-fout:", {
+            status: response.status,
+            diagnosticId: data.diagnosticId,
+            details: data.details || data.error,
+          });
+          throw new Error(data.error || "Prijscatalogus niet beschikbaar");
+        }
+        return data;
       })
       .then((data) => {
         if (active) {
