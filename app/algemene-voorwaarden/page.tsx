@@ -1,11 +1,42 @@
 import Link from "next/link";
+import { getPublicSubscriptionCatalog } from "@/src/lib/firebase-admin";
+
+export const dynamic = "force-dynamic";
+
+function formatPrice(price: number) {
+  return new Intl.NumberFormat("nl-BE", {
+    style: "currency",
+    currency: "EUR",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(price);
+}
+
+function formatBillingPeriod(period: string) {
+  if (period === "yearly" || period === "annual") return "per jaar";
+  if (period === "one_time" || period === "once") return "eenmalig";
+  return "per maand";
+}
 
 export const metadata = {
   title: "Algemene voorwaarden | Studio OS",
   description: "Algemene voorwaarden voor het gebruik van Studio OS.",
 };
 
-export default function AlgemeneVoorwaarden() {
+export default async function AlgemeneVoorwaarden() {
+  let plans: Awaited<ReturnType<typeof getPublicSubscriptionCatalog>>["plans"] = [];
+  let addons: Awaited<ReturnType<typeof getPublicSubscriptionCatalog>>["addons"] = [];
+  let catalogAvailable = true;
+
+  try {
+    const catalog = await getPublicSubscriptionCatalog();
+    plans = catalog.plans;
+    addons = catalog.addons;
+  } catch (error) {
+    catalogAvailable = false;
+    console.error("Studio OS algemene voorwaarden: prijscatalogus kon niet worden geladen.", error);
+  }
+
   return (
     <main className="legal-page">
       <div className="legal-container">
@@ -28,18 +59,29 @@ export default function AlgemeneVoorwaarden() {
 
         <h2>3. Abonnementen en tarieven</h2>
         <p>De huidige standaardtarieven voor de abonnementen zijn:</p>
-        <ul>
-          <li><strong>Starter:</strong> € 30 per maand.</li>
-          <li><strong>Professional:</strong> € 59 per maand.</li>
-          <li><strong>Premium:</strong> € 99 per maand.</li>
-        </ul>
+        {catalogAvailable ? (
+          plans.length > 0 ? (
+            <ul>
+              {plans.map((plan) => (
+                <li key={plan.id}><strong>{plan.name}:</strong> {formatPrice(plan.price)} {formatBillingPeriod(plan.billingPeriod)}.</li>
+              ))}
+            </ul>
+          ) : <p>Er zijn momenteel geen actieve abonnementen beschikbaar.</p>
+        ) : (
+          <p>De actuele abonnementstarieven zijn tijdelijk niet beschikbaar. Raadpleeg de abonnementsbevestiging voor de overeengekomen prijs.</p>
+        )}
         <p>De huidige optionele add-ons zijn:</p>
-        <ul>
-          <li>Extra 5 medewerkers: € 6,34 per maand.</li>
-          <li>Extra 10 medewerkers: € 13,42 per maand.</li>
-          <li>Extra 20 medewerkers: € 24,65 per maand.</li>
-          <li>Eigen domeinnaam: € 4,53 per maand.</li>
-        </ul>
+        {catalogAvailable ? (
+          addons.length > 0 ? (
+            <ul>
+              {addons.map((addon) => (
+                <li key={addon.id}><strong>{addon.name}:</strong> {formatPrice(addon.price)} {formatBillingPeriod(addon.billingPeriod)}.</li>
+              ))}
+            </ul>
+          ) : <p>Er zijn momenteel geen actieve add-ons beschikbaar.</p>
+        ) : (
+          <p>De actuele prijzen van add-ons zijn tijdelijk niet beschikbaar. Raadpleeg de abonnementsbevestiging voor de overeengekomen prijs.</p>
+        )}
         <p>Add-ons worden alleen aangerekend wanneer de klant ze kiest. De vermelde bedragen zijn de huidige klantprijzen. Zolang Captured By Jonas Group rechtsgeldig onder de Belgische btw-vrijstellingsregeling voor kleine ondernemingen valt, wordt geen btw aan de klant aangerekend. De factuur vermeldt dan de wettelijk vereiste verwijzing naar de bijzondere vrijstellingsregeling. Als het btw-statuut wijzigt, worden de prijzen en de btw-vermelding vooraf duidelijk meegedeeld. De tarieven op de website zijn de actuele tarieven; een individueel aanbod of bevestiging kan een andere overeengekomen prijs bevatten.</p>
         <p>Captured By Jonas Group kan toekomstige tarieven aanpassen. Een prijswijziging geldt niet stilzwijgend met terugwerkende kracht. De klant wordt vooraf geïnformeerd over een prijswijziging die zijn lopende abonnement beïnvloedt. De klant kan vóór de ingangsdatum opzeggen tegen het einde van de reeds betaalde abonnementsperiode. Dwingende wettelijke consumentenrechten blijven onverlet.</p>
 
