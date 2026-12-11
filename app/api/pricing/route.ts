@@ -19,7 +19,7 @@ export async function GET() {
       {
         error: "De abonnementen en prijzen zijn momenteel niet beschikbaar.",
         diagnosticId,
-        details: process.env.NODE_ENV === "development" ? message : undefined,
+        details: message,
       },
       { status: 503, headers: { "Cache-Control": "no-store" } },
     );
