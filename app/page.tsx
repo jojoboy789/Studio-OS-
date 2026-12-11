@@ -54,14 +54,25 @@ function PricingCatalog() {
     let active = true;
     fetch("/api/pricing", { cache: "no-store" })
       .then(async (response) => {
-        const data = await response.json().catch(() => ({}));
+        const rawBody = await response.text();
+        let data: { plans?: unknown[]; addons?: unknown[]; diagnosticId?: string; details?: string; error?: string } = {};
+        try {
+          data = rawBody ? JSON.parse(rawBody) : {};
+        } catch {
+          console.error("Studio OS pricing API gaf geen JSON terug:", {
+            status: response.status,
+            contentType: response.headers.get("content-type"),
+            responsePreview: rawBody.slice(0, 400),
+          });
+          throw new Error(`Prijscatalogus gaf HTTP ${response.status} en geen geldige JSON terug.`);
+        }
         if (!response.ok) {
           console.error("Studio OS prijscatalogus API-fout:", {
             status: response.status,
             diagnosticId: data.diagnosticId,
             details: data.details || data.error,
           });
-          throw new Error(data.error || "Prijscatalogus niet beschikbaar");
+          throw new Error(data.details || data.error || `Prijscatalogus gaf HTTP ${response.status} terug.`);
         }
         return data;
       })
