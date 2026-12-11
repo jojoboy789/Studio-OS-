@@ -7,7 +7,7 @@ const titles=["Over je salon","Waar zit je salon?","Huidige software","Kies je r
 export default function ApplicationWizard(){
  const [v,setV]=useState<Form>(initial),[step,S]=useState(0),[busy,B]=useState(false),[sent,T]=useState(false),[error,E]=useState("");
  const [isOpen,setIsOpen]=useState(true);
- const [availablePlans,setAvailablePlans]=useState<Array<{id:string;name:string;price:number;billingPeriod:string}>>([]);
+ const [availablePlans,setAvailablePlans]=useState<string[]>(["Starter","Professional","Premium"]);
  const set=(k:keyof Form,x:string)=>setV(p=>({...p,[k]:x}));
  const enterpriseDigits=v.enterpriseNumber.replace(/\D/g,"");
  const enterpriseValid=!enterpriseDigits||(enterpriseDigits.length===10&&Number(enterpriseDigits.slice(8))===97-(Number(enterpriseDigits.slice(0,8))%97));
