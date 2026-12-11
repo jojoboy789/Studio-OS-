@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import FaqAccordion from "./FaqAccordion";
 import ApplicationWizard from "./ApplicationWizard";
@@ -12,6 +12,134 @@ import {
   Globe2, Package, Sparkles, Users, WalletCards,
   Menu, Instagram
 } from "lucide-react";
+
+
+function formatPrice(price: number) {
+  return new Intl.NumberFormat("nl-BE", { style: "currency", currency: "EUR", minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(price);
+}
+
+function formatPeriod(period: string) {
+  if (period === "yearly" || period === "annual") return "/ jaar";
+  if (period === "one_time" || period === "once") return "eenmalig";
+  return "/ maand";
+}
+
+function readableModule(value: string) {
+  const labels: Record<string, string> = {
+    appointments: "Afsprakenbeheer",
+    customers: "Klantenbeheer",
+    dashboard: "Dashboard",
+    website_basic: "Basis websitebeheer",
+    products: "Productenbeheer",
+    statistics: "Statistieken",
+    analytics: "Statistieken",
+    team: "Teambeheer",
+    team_management: "Teambeheer",
+    marketing: "Marketing",
+    advanced_analytics: "Geavanceerde statistieken",
+    advanced_website: "Geavanceerd websitebeheer",
+    custom_domain: "Eigen domeinnaam",
+    cash_register: "Kassa",
+    inventory: "Voorraadbeheer",
+    invoices: "Facturatie",
+  };
+  return labels[value] || value.replace(/[_-]+/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
+function PricingCatalog() {
+  const [catalog, setCatalog] = useState<{plans: Array<{id:string;name:string;description:string;price:number;billingPeriod:string;employees:number|string;modules:string[];sortOrder:number}>;addons:Array<{id:string;name:string;description:string;category:string;price:number;billingPeriod:string;sortOrder:number}>} | null>(null);
+  const [error, setError] = useState(false);
+
+  useState(() => {
+    // Catalog is fetched in the effect below; state remains local to this pricing section.
+    return null;
+  });
+
+  React.useEffect(() => {
+    let active = true;
+    fetch("/api/pricing", { cache: "no-store" })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Prijscatalogus niet beschikbaar");
+        return response.json();
+      })
+      .then((data) => {
+        if (active) {
+          setCatalog({
+            plans: Array.isArray(data.plans) ? data.plans : [],
+            addons: Array.isArray(data.addons) ? data.addons : [],
+          });
+          setError(false);
+        }
+      })
+      .catch((fetchError) => {
+        console.error("Studio OS prijzen konden niet worden geladen:", fetchError);
+        if (active) setError(true);
+      });
+    return () => { active = false; };
+  }, []);
+
+  if (!catalog && !error) {
+    return <div className="pricing-loading" role="status">Abonnementen en prijzen laden…</div>;
+  }
+  if (error || !catalog) {
+    return <div className="pricing-error" role="alert">De actuele abonnementen konden niet worden geladen. Probeer de pagina opnieuw te laden.</div>;
+  }
+
+  const plans = catalog.plans;
+  const addons = catalog.addons;
+  return (
+    <>
+      {plans.length > 0 ? (
+        <div className="pricing-grid">
+          {plans.map((plan, index) => {
+            const color = ["starter", "professional", "premium"][index] || "starter";
+            const employeeText = typeof plan.employees === "number"
+              ? (plan.employees <= 0 ? "Onbeperkt medewerkers" : `Maximaal ${plan.employees} medewerkers`)
+              : plan.employees;
+            return (
+              <article className={`plan-card ${color}`} key={plan.id}>
+                <div className="plan-top"><div><h3>{plan.name}</h3><p>{plan.description}</p></div><span className="plan-crown">♕</span></div>
+                <div className="plan-price"><strong>{formatPrice(plan.price)}</strong><span>{formatPeriod(plan.billingPeriod)}</span></div>
+                <p className="plan-team">{employeeText}</p>
+                <div className="plan-divider"/>
+                <span className="plan-label">INBEGREPEN MOGELIJKHEDEN</span>
+                {plan.modules.length > 0 ? (
+                  <ul>{plan.modules.map((module) => <li key={module}><Check size={15}/><span>{readableModule(module)}</span></li>)}</ul>
+                ) : <p className="pricing-empty-modules">De mogelijkheden worden binnenkort aangevuld.</p>}
+              </article>
+            );
+          })}
+        </div>
+      ) : <p className="pricing-empty">Er zijn momenteel geen actieve abonnementen beschikbaar.</p>}
+
+      <div className="addons-heading">
+        <div><span className="eyebrow">BREID UIT WANNEER JIJ ER KLAAR VOOR BENT</span><h3>Extra mogelijkheden <em>met add-ons.</em></h3><p>Voeg optionele uitbreidingen toe aan je abonnement. De onderstaande bedragen komen boven op de prijs van je gekozen abonnement.</p></div>
+        <span className="addons-tag"><Sparkles size={14}/> Optioneel</span>
+      </div>
+      {addons.length > 0 ? (
+        <div className="addons-grid">
+          {addons.map((addon) => {
+            const isEmployee = /employee|medewerker/i.test(addon.id + " " + addon.name);
+            const quantity = addon.id.match(/(5|10|20)/)?.[0];
+            const category = addon.category ? readableModule(addon.category) : "Extra module";
+            const description = addon.description || (isEmployee && quantity ? `Breid het aantal toegestane accounts uit met ${quantity}.` : "Voeg deze uitbreiding toe aan je abonnement.");
+            return (
+              <article className="addon-card" key={addon.id}>
+                <div className="addon-icon">{isEmployee ? <Users size={19}/> : <Globe2 size={19}/>}</div>
+                <div className="addon-content">
+                  <h4>{addon.name}</h4>
+                  <span>{category}</span>
+                  <p>{description}</p>
+                  <div className="addon-bottom"><strong>{formatPrice(addon.price)} <small>{formatPeriod(addon.billingPeriod)}</small></strong><span>{isEmployee && quantity ? `+ ${quantity} medewerkers` : "Extra module"}</span></div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      ) : <p className="pricing-empty">Er zijn momenteel geen actieve uitbreidingen beschikbaar.</p>}
+    </>
+  );
+}
 
 const features = [
   { icon: CalendarDays, title: "Slimme planning", text: "Beheer afspraken, beschikbaarheid en je team vanuit één overzichtelijke agenda.", tone: "lime" },
@@ -77,28 +205,7 @@ export default function Home() {
             <h2>Jouw salon. Jouw tempo.<br/><em>Een plan dat meegroeit.</em></h2>
             <p>Start met de mogelijkheden die je nodig hebt. Breid later uit wanneer je salon groeit.</p>
           </div>
-          <div className="pricing-grid">
-            {[
-              {name:"Starter", intro:"De ideale basis voor een startend salon.", price:"€30", team:"Maximaal 2 medewerkers", color:"starter", items:["Afsprakenbeheer","Klantenbeheer","Dashboard","Basis websitebeheer"]},
-              {name:"Professional", intro:"Meer mogelijkheden voor groeiende salons.", price:"€59", team:"Maximaal 5 medewerkers", color:"professional", items:["Afsprakenbeheer","Klantenbeheer","Dashboard","Basis websitebeheer","Statistieken","Teambeheer"]},
-              {name:"Premium", intro:"Alle mogelijkheden voor maximale vrijheid.", price:"€99", team:"Onbeperkt medewerkers", color:"premium", items:["Marketing","Geavanceerd websitebeheer","Afsprakenbeheer","Klantenbeheer","Dashboard","Basis websitebeheer","Teambeheer","Uitgebreid websitebeheer","Eigen domeinnaam","Statistieken"]}
-            ].map((plan)=><article className={`plan-card ${plan.color}`} key={plan.name}>
-              <div className="plan-top"><div><h3>{plan.name}</h3><p>{plan.intro}</p></div><span className="plan-crown">♕</span></div>
-              <div className="plan-price"><strong>{plan.price}</strong><span>/ maand</span></div>
-              <p className="plan-team">{plan.team}</p>
-              <div className="plan-divider"/>
-              <span className="plan-label">INBEGREPEN MOGELIJKHEDEN</span>
-              <ul>{plan.items.map((item)=><li key={item}><Check size={15}/><span>{item}</span></li>)}</ul>
-              
-            </article>)}
-          </div>
-          <div className="addons-heading"><div><span className="eyebrow">BREID UIT WANNEER JIJ ER KLAAR VOOR BENT</span><h3>Extra mogelijkheden <em>met add-ons.</em></h3><p>Voeg optionele uitbreidingen toe aan je abonnement. De onderstaande bedragen komen boven op de prijs van je gekozen abonnement.</p></div><span className="addons-tag"><Sparkles size={14}/> Optioneel</span></div>
-          <div className="addons-grid">
-            <article className="addon-card"><div className="addon-icon"><Users size={19}/></div><div className="addon-content"><h4>Extra medewerkers +5</h4><span>Teamb uitbreiding</span><p>Breid het aantal toegestane accounts uit met 5.</p><div className="addon-bottom"><strong>€ 6,34 <small>/ maand</small></strong><span>+ 5 medewerkers</span></div></div></article>
-            <article className="addon-card"><div className="addon-icon"><Users size={19}/></div><div className="addon-content"><h4>Extra medewerkers +10</h4><span>Teamb uitbreiding</span><p>Breid het aantal toegestane accounts uit met 10.</p><div className="addon-bottom"><strong>€ 13,42 <small>/ maand</small></strong><span>+ 10 medewerkers</span></div></div></article>
-            <article className="addon-card"><div className="addon-icon"><Users size={19}/></div><div className="addon-content"><h4>Extra medewerkers +20</h4><span>Teamb uitbreiding</span><p>Breid het aantal toegestane accounts uit met 20.</p><div className="addon-bottom"><strong>€ 24,65 <small>/ maand</small></strong><span>+ 20 medewerkers</span></div></div></article>
-            <article className="addon-card"><div className="addon-icon"><Globe2 size={19}/></div><div className="addon-content"><h4>Eigen domeinnaam</h4><span>Website</span><p>Koppel een eigen domeinnaam aan de salonwebsite.</p><div className="addon-bottom"><strong>€ 4,53 <small>/ maand</small></strong><span>Extra module</span></div></div></article>
-          </div>
+          <PricingCatalog/>
         </div>
       </section>
       <section className="templates section-pad" id="templates"><div className="container"><div className="templates-head"><div><span className="eyebrow">JOUW SALON, JOUW STIJL</span><h2>Een website die voelt<br/><em>als jouw salon.</em></h2><p>Ontdek de verschillende websiteontwerpen en kies de uitstraling die bij jouw salon past.</p></div></div><div className="template-grid">{templates.map(t=><button type="button" className="template-card template-card-button" key={t.id} onClick={() => router.push(`/template-preview/${t.id}`)} aria-label={`Bekijk voorbeeld van ${t.name}`}><div className="template-preview"><img src={t.image} alt={t.alt} className="template-preview-image" loading="lazy"/><span className="template-number">{t.number}</span><span className="template-view-hint">Bekijk voorbeeld <ArrowRight size={14}/></span></div><div className="template-info"><div><h3>{t.name}</h3><p>{t.type}</p></div><span className="template-arrow"><ArrowRight size={18}/></span></div></button>)}</div><div className="template-footnote"><span><Sparkles size={15}/> Meer templates volgen.</span><span>Alle ontwerpen zijn aanpasbaar aan jouw salon.</span></div></div></section>
